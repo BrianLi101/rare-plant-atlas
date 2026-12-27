@@ -3,6 +3,14 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --banner-height: 2.75rem;
+  }
+
+  html[data-banner-closed] {
+    --banner-height: 0px;
+  }
+
   html {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -18,6 +26,10 @@
 }
 
 @layer components {
+  html[data-banner-closed] .anypot-banner {
+    display: none;
+  }
+
   .text-gradient {
     @apply bg-clip-text text-transparent;
     background-image: linear-gradient(135deg, #f0f7f1 0%, #85b98e 50%, #cdab79 100%);
