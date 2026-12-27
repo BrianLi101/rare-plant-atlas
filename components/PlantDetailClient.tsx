@@ -6,7 +6,6 @@ import Image from "next/image";
 import Link from "next/link";
 import type { PlantFile, CinematicPanel as PanelData } from "@/data/types";
 import type { PriceSummary } from "@/data/prices/types";
-import priceAggregate from "@/data/prices/aggregate.json";
 import { track } from "@vercel/analytics";
 import {
   getPlantFullName,
@@ -63,12 +62,7 @@ interface TabDef {
   label: string;
 }
 
-function getPriceSummary(slug: string): PriceSummary | undefined {
-  const aggregate = priceAggregate as Record<string, PriceSummary>;
-  return aggregate[slug];
-}
-
-function buildTabs(plant: PlantFile): TabDef[] {
+function buildTabs(plant: PlantFile, priceSummary?: PriceSummary): TabDef[] {
   const tabs: TabDef[] = [{ id: "overview", label: "Overview" }];
   if (plant.photos.length > 0) tabs.push({ id: "gallery", label: "Gallery" });
   if (plant.variegation) tabs.push({ id: "variegation", label: "Variegation" });
@@ -78,14 +72,14 @@ function buildTabs(plant: PlantFile): TabDef[] {
   if (plant.propagation) tabs.push({ id: "propagation", label: "Propagation" });
   if (plant.faq) tabs.push({ id: "faq", label: "FAQ" });
   if (plant.conservation) tabs.push({ id: "conservation", label: "Conservation" });
-  if (getPriceSummary(plant.identity.slug)) tabs.push({ id: "pricing", label: "Pricing" });
+  if (priceSummary) tabs.push({ id: "pricing", label: "Pricing" });
   tabs.push({ id: "fit", label: "Fit Check" });
   tabs.push({ id: "downsides", label: "Downsides" });
   if (plant.recommendedProducts.length > 0) tabs.push({ id: "shop", label: "Shop" });
   return tabs;
 }
 
-function buildTabContent(plant: PlantFile): Record<string, React.ReactNode> {
+function buildTabContent(plant: PlantFile, priceSummary?: PriceSummary): Record<string, React.ReactNode> {
   const content: Record<string, React.ReactNode> = {
     overview: <OverviewTab plant={plant} />,
     gallery: <PhotoGalleryTab plant={plant} />,
@@ -100,7 +94,6 @@ function buildTabContent(plant: PlantFile): Record<string, React.ReactNode> {
   if (plant.propagation) content.propagation = <PropagationTab plant={plant} />;
   if (plant.faq) content.faq = <FaqTab plant={plant} />;
   if (plant.conservation) content.conservation = <ConservationTab plant={plant} />;
-  const priceSummary = getPriceSummary(plant.identity.slug);
   if (priceSummary) content.pricing = <PricingTab summary={priceSummary} priceNote={plant.priceRange.note} />;
   return content;
 }
@@ -380,6 +373,7 @@ function PlantFileHeader({
 // ---------------------------------------------------------------------------
 function DetailsSection({
   plant,
+  priceSummary,
   active,
   onSelect,
   detailsRef,
@@ -389,6 +383,7 @@ function DetailsSection({
   inDetails,
 }: {
   plant: PlantFile;
+  priceSummary?: PriceSummary;
   active: string;
   onSelect: (id: string) => void;
   detailsRef: React.RefObject<HTMLDivElement>;
@@ -397,7 +392,7 @@ function DetailsSection({
   mobileHeaderHeight: number;
   inDetails: boolean;
 }) {
-  const tabContent = useMemo(() => buildTabContent(plant), [plant]);
+  const tabContent = useMemo(() => buildTabContent(plant, priceSummary), [plant, priceSummary]);
   const contentRef = useRef<HTMLDivElement>(null);
   const mobileTopOffset = inDetails ? Math.max(mobileHeaderHeight + 8, 108) : 0;
   const contentStyle = {
@@ -438,13 +433,16 @@ function DetailsSection({
 // ---------------------------------------------------------------------------
 // Composition
 // ---------------------------------------------------------------------------
-export function PlantDetailClient({ plant }: { plant: PlantFile }) {
+export function PlantDetailClient({ plant, priceSummary }: {
+  plant: PlantFile;
+  priceSummary?: PriceSummary;
+}) {
   const mainRef = useRef<HTMLDivElement>(null);
   const detailsRef = useRef<HTMLDivElement>(null);
   const [inDetails, setInDetails] = useState(false);
   const [active, setActive] = useState("overview");
   const [mobileHeaderHeight, setMobileHeaderHeight] = useState(0);
-  const tabs = useMemo(() => buildTabs(plant), [plant]);
+  const tabs = useMemo(() => buildTabs(plant, priceSummary), [plant, priceSummary]);
 
   useEffect(() => {
     const el = mainRef.current;
@@ -495,6 +493,7 @@ export function PlantDetailClient({ plant }: { plant: PlantFile }) {
         <AtAGlance plant={plant} />
         <DetailsSection
           plant={plant}
+          priceSummary={priceSummary}
           active={active}
           onSelect={handleTabSelect}
           detailsRef={detailsRef}

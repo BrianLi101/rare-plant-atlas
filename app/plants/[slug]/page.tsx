@@ -2,6 +2,8 @@ import { notFound } from "next/navigation";
 import { plants, getPlantBySlug } from "@/data/plants";
 import { getPlantLabel, getPlantScientificName } from "@/data/identity";
 import { formatUsd } from "@/data/price";
+import priceAggregate from "@/data/prices/aggregate.json";
+import type { PriceSummary } from "@/data/prices/types";
 import { PlantDetailClient } from "@/components/PlantDetailClient";
 import { JsonLd } from "@/components/JsonLd";
 
@@ -466,7 +468,10 @@ export default function PlantPage({ params }: { params: { slug: string } }) {
         )}
       </article>
 
-      <PlantDetailClient plant={plant} />
+      <PlantDetailClient
+        plant={plant}
+        priceSummary={(priceAggregate as Record<string, PriceSummary>)[plant.identity.slug]}
+      />
     </>
   );
 }

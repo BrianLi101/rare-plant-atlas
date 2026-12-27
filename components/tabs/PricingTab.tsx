@@ -1,18 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
-import {
-  Chart as ChartJS,
-  CategoryScale,
-  LinearScale,
-  LineElement,
-  PointElement,
-  Filler,
-  Tooltip,
-  type ChartData,
-  type ChartOptions,
-} from "chart.js";
-import { Line } from "react-chartjs-2";
+import { PriceTrendChart } from "../PriceTrendChart";
 import type { PriceSummary, GrowthStage } from "@/data/prices/types";
 import { TabContainer, TabHeader } from "./TabContainer";
 import { formatPriceDate, formatUsd } from "@/data/price";
@@ -23,33 +11,6 @@ const GROWTH_STAGE_LABELS: Record<GrowthStage, string> = {
   corm: "Corm",
   plant: "Plant",
 };
-const GROWTH_STAGE_ORDER: GrowthStage[] = ["tc", "cutting", "corm", "plant"];
-const GROWTH_STAGE_COLORS: Record<GrowthStage, string> = {
-  tc: "#85b98e",
-  cutting: "#cdab79",
-  corm: "#7F77DD",
-  plant: "#D4537E",
-};
-
-ChartJS.register(
-  CategoryScale,
-  LinearScale,
-  LineElement,
-  PointElement,
-  Filler,
-  Tooltip,
-);
-
-// ─── Helpers ──────────────────────────────────────────────────────────────
-
-type ChartPoint = {
-  x: string;
-  y: number;
-  sellerName: string;
-  date: string;
-  priceHigh: number;
-};
-
 // ─── Seller Row ───────────────────────────────────────────────────────────
 
 function SellerRow({
@@ -99,131 +60,6 @@ function SellerRow({
         )}
       </td>
     </tr>
-  );
-}
-
-// ─── Price Trend Chart ────────────────────────────────────────────────────
-
-function PriceTrendChart({
-  summary,
-}: {
-  summary: PriceSummary;
-}) {
-  const chartListings = useMemo(() => {
-    return [...(summary.trendListings ?? summary.recentListings)]
-      .sort((a, b) => {
-        if (a.date !== b.date) return a.date.localeCompare(b.date);
-        return a.price - b.price;
-      });
-  }, [summary]);
-
-  const labels = useMemo(() => {
-    return Array.from(new Set(chartListings.map((listing) => listing.date))).map(
-      (date) =>
-        formatPriceDate(date, false),
-    );
-  }, [chartListings]);
-
-  const datasets = useMemo<ChartData<"line", ChartPoint[], string>["datasets"]>(() => {
-    return GROWTH_STAGE_ORDER.flatMap((stage) => {
-      const listings = chartListings.filter(
-        (listing) => listing.growthStage === stage,
-      );
-      if (listings.length === 0) return [];
-
-      return [{
-        label: GROWTH_STAGE_LABELS[stage],
-        data: listings.map((listing) => ({
-          x: formatPriceDate(listing.date, false),
-          y: listing.price,
-          sellerName: listing.sellerName,
-          date: listing.date,
-          priceHigh: listing.priceHigh,
-        })),
-        borderColor: GROWTH_STAGE_COLORS[stage],
-        backgroundColor: GROWTH_STAGE_COLORS[stage],
-        showLine: false,
-        pointRadius: 4,
-        pointHoverRadius: 5,
-        pointHitRadius: 12,
-      }];
-    });
-  }, [chartListings]);
-
-  if (datasets.length === 0) return null;
-
-  const data: ChartData<"line", ChartPoint[], string> = {
-    labels,
-    datasets,
-  };
-
-  const options: ChartOptions<"line"> = {
-    responsive: true,
-    maintainAspectRatio: false,
-    plugins: {
-      legend: { display: false },
-      tooltip: {
-        callbacks: {
-          title: (items) => {
-            const first = items[0]?.raw as { date?: string } | undefined;
-            return first?.date ? formatPriceDate(first.date) : "";
-          },
-          label: (ctx) => {
-            const point = ctx.raw as
-              | {
-                  y: number;
-                  sellerName: string;
-                  priceHigh: number;
-                }
-              | undefined;
-            if (!point) return ctx.dataset.label ?? "";
-            const priceDisplay =
-              point.y === point.priceHigh
-                ? formatUsd(point.y)
-                : `${formatUsd(point.y)}–${formatUsd(point.priceHigh)}`;
-            return `${point.sellerName} (${ctx.dataset.label}): ${priceDisplay}`;
-          },
-        },
-      },
-    },
-    scales: {
-      x: {
-        grid: { display: false },
-        ticks: { color: "rgba(250,247,242,0.2)", font: { size: 11 } },
-      },
-      y: {
-        grid: { color: "rgba(250,247,242,0.04)" },
-        ticks: {
-          color: "rgba(250,247,242,0.2)",
-          font: { size: 11 },
-          callback: (v) => `$${v}`,
-        },
-      },
-    },
-  };
-
-  return (
-    <div>
-      <div className="flex gap-4 mb-3">
-        {GROWTH_STAGE_ORDER.filter((stage) =>
-          chartListings.some((listing) => listing.growthStage === stage),
-        ).map((stage) => (
-          <div
-            key={stage}
-            className="flex items-center gap-1.5 text-[11px] text-cream/40"
-          >
-            <span
-              className="inline-block h-2.5 w-2.5 rounded-full"
-              style={{ background: GROWTH_STAGE_COLORS[stage] }}
-            />
-            {GROWTH_STAGE_LABELS[stage]}
-          </div>
-        ))}
-      </div>
-      <div className="relative h-52">
-        <Line data={data} options={options} />
-      </div>
-    </div>
   );
 }
 
@@ -329,12 +165,12 @@ export function PricingTab({
         )}
 
         {/* Price trend chart */}
-        {summary.recentListings.length > 0 && (
+        {summary.trendListings.length > 0 && (
           <div className="bg-cream/[0.02] border border-cream/[0.08] rounded-xl p-5">
             <h3 className="text-sm font-medium text-cream/60 mb-5">
               Price trend
             </h3>
-            <PriceTrendChart summary={summary} />
+            <PriceTrendChart listings={summary.trendListings} />
           </div>
         )}
 

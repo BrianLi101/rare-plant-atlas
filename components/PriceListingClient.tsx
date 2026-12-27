@@ -4,17 +4,11 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
-  Chart as ChartJS,
-  CategoryScale,
-  LinearScale,
-  LineElement,
-  PointElement,
-  Filler,
-  Tooltip,
-  type ChartData,
-  type ChartOptions,
-} from "chart.js";
-import { Line } from "react-chartjs-2";
+  GROWTH_STAGE_COLORS,
+  GROWTH_STAGE_LABELS,
+  GROWTH_STAGE_ORDER,
+  PriceTrendChart,
+} from "./PriceTrendChart";
 import type { PlantListing, TissueCultureStatus } from "@/data/types";
 import type { PriceSummary, GrowthStage } from "@/data/prices/types";
 import { recentPriceTrend } from "@/lib/priceTrend";
@@ -29,15 +23,6 @@ import {
   getPlantPlaceholderVariant,
   PlantPlaceholder,
 } from "@/components/PlantPlaceholder";
-
-ChartJS.register(
-  CategoryScale,
-  LinearScale,
-  LineElement,
-  PointElement,
-  Filler,
-  Tooltip,
-);
 
 // ---------------------------------------------------------------------------
 // Public types
@@ -64,21 +49,6 @@ export type RelatedCard = {
 // ---------------------------------------------------------------------------
 // Tokens
 // ---------------------------------------------------------------------------
-
-const GROWTH_STAGE_LABELS: Record<GrowthStage, string> = {
-  tc: "Tissue Culture",
-  cutting: "Rooted Cutting",
-  corm: "Corm",
-  plant: "Established Plant",
-};
-
-const GROWTH_STAGE_ORDER: GrowthStage[] = ["tc", "cutting", "corm", "plant"];
-const GROWTH_STAGE_COLORS: Record<GrowthStage, string> = {
-  tc: "#85b98e",
-  cutting: "#cdab79",
-  corm: "#7F77DD",
-  plant: "#D4537E",
-};
 
 const TC_LABEL: Record<TissueCultureStatus, string> = {
   unknown: "Unclear",
@@ -162,14 +132,6 @@ function DisplayName({
 // Sub-components
 // ---------------------------------------------------------------------------
 
-type ChartPoint = {
-  x: string;
-  y: number;
-  sellerName: string;
-  date: string;
-  priceHigh: number;
-};
-
 function StageCard({ group }: { group: StageGroup }) {
   const dot = GROWTH_STAGE_COLORS[group.stage];
   return (
@@ -197,172 +159,6 @@ function StageCard({ group }: { group: StageGroup }) {
       <div className="font-mono text-[11px] text-cream/50 pt-3.5 border-t border-cream/[0.07] max-sm:pt-0 max-sm:border-t-0 max-sm:text-[10px] max-sm:text-cream/40 max-sm:whitespace-nowrap">
         <span className="text-cream/30 mr-1.5 max-sm:hidden">Range</span>
         {fmtRange(group.min, group.max)}
-      </div>
-    </div>
-  );
-}
-
-// Linear-interpolated quantile of a sorted ascending array.
-function quantile(sorted: number[], q: number): number {
-  if (sorted.length === 0) return 0;
-  if (sorted.length === 1) return sorted[0];
-  const pos = (sorted.length - 1) * q;
-  const lo = Math.floor(pos);
-  const hi = Math.ceil(pos);
-  if (lo === hi) return sorted[lo];
-  return sorted[lo] + (sorted[hi] - sorted[lo]) * (pos - lo);
-}
-
-// Drops only the high-side *extreme* outliers within each growth stage, using a
-// Tukey "far out" upper fence (Q3 + 3·IQR). Low prices are always kept — a cheap
-// listing is useful signal, an absurdly expensive one just flattens the rest of
-// the chart. The 3·IQR (rather than 1.5·IQR) threshold is deliberate: these
-// price distributions are heavily right-skewed, so a tighter fence would clip
-// legitimate mid-high tiers, not just the runaway listings. Needs a handful of
-// points per stage before the fence is meaningful.
-const OUTLIER_IQR_MULTIPLIER = 3;
-function withoutHighOutliers<T extends { price: number; growthStage: GrowthStage }>(
-  listings: T[],
-): T[] {
-  const fenceByStage = new Map<GrowthStage, number>();
-  for (const stage of GROWTH_STAGE_ORDER) {
-    const prices = listings
-      .filter((l) => l.growthStage === stage)
-      .map((l) => l.price)
-      .sort((a, b) => a - b);
-    if (prices.length < 5) continue; // too few to judge — keep them all
-    const q1 = quantile(prices, 0.25);
-    const q3 = quantile(prices, 0.75);
-    fenceByStage.set(stage, q3 + OUTLIER_IQR_MULTIPLIER * (q3 - q1));
-  }
-  return listings.filter((l) => {
-    const fence = fenceByStage.get(l.growthStage);
-    return fence === undefined || l.price <= fence;
-  });
-}
-
-function PriceTrendChart({ summary }: { summary: PriceSummary }) {
-  const chartListings = useMemo(() => {
-    const source = summary.trendListings ?? summary.recentListings;
-    return withoutHighOutliers([...source]).sort((a, b) => {
-      if (a.date !== b.date) return a.date.localeCompare(b.date);
-      return a.price - b.price;
-    });
-  }, [summary]);
-
-  const labels = useMemo(() => {
-    return Array.from(new Set(chartListings.map((l) => l.date))).map((date) =>
-      formatPriceDate(date, false),
-    );
-  }, [chartListings]);
-
-  const datasets = useMemo<ChartData<"line", ChartPoint[], string>["datasets"]>(
-    () => {
-      return GROWTH_STAGE_ORDER.flatMap((stage) => {
-        const ls = chartListings.filter((l) => l.growthStage === stage);
-        if (ls.length === 0) return [];
-        return [
-          {
-            label: GROWTH_STAGE_LABELS[stage],
-            data: ls.map((l) => ({
-              x: formatPriceDate(l.date, false),
-              y: l.price,
-              sellerName: l.sellerName,
-              date: l.date,
-              priceHigh: l.priceHigh,
-            })),
-            borderColor: GROWTH_STAGE_COLORS[stage],
-            backgroundColor: GROWTH_STAGE_COLORS[stage],
-            showLine: false,
-            pointRadius: stage === "plant" ? 5 : stage === "cutting" ? 4.5 : 4,
-            pointHoverRadius: 6,
-            pointHitRadius: 12,
-          },
-        ];
-      });
-    },
-    [chartListings],
-  );
-
-  if (datasets.length === 0) return null;
-
-  const data: ChartData<"line", ChartPoint[], string> = { labels, datasets };
-
-  const options: ChartOptions<"line"> = {
-    responsive: true,
-    maintainAspectRatio: false,
-    plugins: {
-      legend: { display: false },
-      tooltip: {
-        callbacks: {
-          title: (items) => {
-            const first = items[0]?.raw as { date?: string } | undefined;
-            return first?.date
-              ? formatPriceDate(first.date)
-              : "";
-          },
-          label: (ctx) => {
-            const point = ctx.raw as
-              | { y: number; sellerName: string; priceHigh: number }
-              | undefined;
-            if (!point) return ctx.dataset.label ?? "";
-            const priceDisplay =
-              point.y === point.priceHigh
-                ? formatUsd(point.y)
-                : `${formatUsd(point.y)}–${formatUsd(point.priceHigh)}`;
-            return `${point.sellerName} (${ctx.dataset.label}): ${priceDisplay}`;
-          },
-        },
-      },
-    },
-    scales: {
-      x: {
-        grid: { display: false },
-        ticks: { color: "rgba(250,247,242,0.2)", font: { size: 11 } },
-      },
-      y: {
-        grid: { color: "rgba(250,247,242,0.07)" },
-        ticks: {
-          color: "rgba(250,247,242,0.3)",
-          font: { size: 11 },
-          callback: (value) => `$${value}`,
-        },
-      },
-    },
-  };
-
-  const stagesPresent = GROWTH_STAGE_ORDER.filter((s) =>
-    chartListings.some((l) => l.growthStage === s),
-  );
-
-  return (
-    <div className="rounded-xl border border-cream/[0.07] bg-cream/[0.02] px-6 py-5">
-      <div className="flex items-end justify-between gap-6 flex-wrap mb-4">
-        <div>
-          <div className="font-mono text-[10px] tracking-[0.18em] uppercase text-cream/30 mb-1">
-            90-day price observations
-          </div>
-          <div className="font-mono text-xs text-cream/50">
-            Each dot is one tracked listing — sized by stage.
-          </div>
-        </div>
-        <div className="flex flex-wrap gap-4">
-          {stagesPresent.map((stage) => (
-            <div
-              key={stage}
-              className="flex items-center gap-2 font-mono text-[11px] text-cream/50"
-            >
-              <span
-                className="inline-block h-2.5 w-2.5 rounded-full"
-                style={{ background: GROWTH_STAGE_COLORS[stage] }}
-              />
-              {GROWTH_STAGE_LABELS[stage]}
-            </div>
-          ))}
-        </div>
-      </div>
-      <div className="relative h-56">
-        <Line data={data} options={options} />
       </div>
     </div>
   );
@@ -853,13 +649,15 @@ export function PriceListingClient({
       )}
 
       {/* ─────────────── Trend chart ─────────────── */}
-      {priceSummary?.recentListings.length ? (
+      {priceSummary?.trendListings.length ? (
         <section className="border-b border-cream/[0.07] py-12 max-sm:py-8">
           <div className={shell}>
             <h2 className="font-serif font-normal text-[28px] text-cream tracking-tight mb-6">
               Price Trend
             </h2>
-            <PriceTrendChart summary={priceSummary} />
+            <div className="rounded-xl border border-cream/[0.07] bg-cream/[0.02] px-6 py-5 max-sm:px-4">
+              <PriceTrendChart listings={priceSummary.trendListings} />
+            </div>
           </div>
         </section>
       ) : null}

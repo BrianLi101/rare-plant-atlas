@@ -1,5 +1,5 @@
 import fs from "fs";
-import { recentPriceTrend } from "./priceTrend";
+import { dailyMedians, recentPriceTrend } from "./priceTrend";
 import path from "path";
 import { plants } from "@/data/plants";
 import { listings } from "@/data/listings";
@@ -65,7 +65,7 @@ export type PricesPagePlant = {
   listingsCount: number;
   lastSeen: string | null;
   change30d: number | null;
-  history: number[];
+  history: ReturnType<typeof dailyMedians>;
 };
 
 function median(xs: number[]): number {
@@ -159,7 +159,8 @@ function buildEntry(
     tc: tcStatus,
     listingsCount,
     lastSeen: summary?.lastSeen ?? null,
-    ...recentPriceTrend(summary?.recentListings ?? []),
+    change30d: recentPriceTrend(summary?.recentListings ?? []).change30d,
+    history: dailyMedians(summary?.trendListings ?? []),
   };
 }
 

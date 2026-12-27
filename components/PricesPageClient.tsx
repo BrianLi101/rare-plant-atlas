@@ -70,32 +70,28 @@ function getTc(plant: PricesPagePlant): TcInfo | null {
 
 function MiniSpark({
   history,
-  falling,
   width = 200,
   height = 32,
 }: {
-  history: number[];
-  falling: boolean;
+  history: PricesPagePlant["history"];
   width?: number;
   height?: number;
 }) {
   if (!history || history.length < 2) {
     return <div style={{ height }} />;
   }
-  const data = history.slice(-30);
+  const data = history.map(({ median }) => median);
   const min = Math.min(...data);
   const max = Math.max(...data);
-  const range = max - min || 1;
-  const stepX = width / (data.length - 1);
-  const points = data
-    .map(
-      (v, i) =>
-        `${i * stepX},${
-          height - ((v - min) / range) * (height - 4) - 2
-        }`,
-    )
-    .join(" ");
+  const start = Date.parse(history[0].date);
+  const duration = Date.parse(history[history.length - 1].date) - start;
+  const points = history.map(({ date, median }) => {
+    const x = width * (Date.parse(date) - start) / duration;
+    const y = max === min ? height / 2 : height - ((median - min) / (max - min)) * (height - 4) - 2;
+    return `${x},${y}`;
+  }).join(" ");
 
+  const falling = data[data.length - 1] < data[0];
   const stroke = falling ? "var(--earth-300)" : "var(--forest-300)";
   const gradId = `pp-spark-fill-${falling ? "d" : "u"}`;
 
@@ -104,8 +100,10 @@ function MiniSpark({
       className="pp-spark"
       viewBox={`0 0 ${width} ${height}`}
       preserveAspectRatio="none"
-      aria-hidden="true"
+      role="img"
+      aria-label="Median asking price by snapshot over the past year"
     >
+      <title>Median asking price · Past year</title>
       <defs>
         <linearGradient id={gradId} x1="0" x2="0" y1="0" y2="1">
           <stop offset="0%" stopColor={stroke} stopOpacity="0.22" />
@@ -377,7 +375,7 @@ export function PricesPageClient({ plants, market }: PricesPageClientProps) {
                     )}
                   </div>
 
-                  <MiniSpark history={p.history} falling={falling} />
+                  <MiniSpark history={p.history} />
 
                   <div className="pp-card-foot">
                     <span

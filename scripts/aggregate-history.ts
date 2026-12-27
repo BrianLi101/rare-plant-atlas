@@ -11,13 +11,6 @@ const HISTORY_DIR = path.join(process.cwd(), "data/prices/history");
 const OUTPUT_PATH = path.join(process.cwd(), "data/prices/aggregate.json");
 
 const CURRENT_WINDOW_DAYS = 30;
-const TREND_WINDOW_DAYS = 90;
-
-function daysAgo(n: number): string {
-  const d = new Date();
-  d.setUTCDate(d.getUTCDate() - n);
-  return d.toISOString().split("T")[0];
-}
 
 function toListingPoint(e: PlantPriceHistory["entries"][number]) {
   return {
@@ -32,11 +25,19 @@ function toListingPoint(e: PlantPriceHistory["entries"][number]) {
   };
 }
 
-function summarizeHistory(history: PlantPriceHistory): PriceSummary {
-  const cutoff = daysAgo(CURRENT_WINDOW_DAYS);
-  const trendCutoff = daysAgo(TREND_WINDOW_DAYS);
-  const recent = history.entries.filter((e) => e.date >= cutoff);
-  const trend = history.entries.filter((e) => e.date >= trendCutoff);
+export function summarizeHistory(history: PlantPriceHistory, now = new Date()): PriceSummary {
+  const today = now.toISOString().slice(0, 10);
+  const currentStart = new Date(now);
+  currentStart.setUTCDate(currentStart.getUTCDate() - CURRENT_WINDOW_DAYS);
+  const cutoff = currentStart.toISOString().slice(0, 10);
+
+  const yearStart = new Date(now);
+  yearStart.setUTCFullYear(yearStart.getUTCFullYear() - 1);
+  // Feb 29 rolls into March in a non-leap year. Clamp it to Feb 28.
+  if (yearStart.getUTCMonth() !== now.getUTCMonth()) yearStart.setUTCDate(0);
+  const trendCutoff = yearStart.toISOString().slice(0, 10);
+  const trend = history.entries.filter((e) => e.date >= trendCutoff && e.date <= today);
+  const recent = trend.filter((e) => e.date >= cutoff);
   const all = history.entries;
 
   // Prefer available listings for current price range; fall back to all recent
@@ -92,12 +93,13 @@ export function runAggregation({
   }
 
   const summaries: Record<string, PriceSummary> = {};
+  const now = new Date();
 
   for (const file of files) {
     const history: PlantPriceHistory = JSON.parse(
       fs.readFileSync(path.join(historyDir, file), "utf-8"),
     );
-    summaries[history.slug] = summarizeHistory(history);
+    summaries[history.slug] = summarizeHistory(history, now);
   }
 
   fs.writeFileSync(outputPath, JSON.stringify(summaries, null, 2));

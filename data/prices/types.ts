@@ -90,9 +90,8 @@ export interface PriceSummary {
   // Current in-stock window (last 30 days) — drives current price stats and the
   // seller table.
   recentListings: PriceListingPoint[]
-  // Wider window (last 90 days) — drives the price-trend chart so it shows
-  // multiple scrape dates even when scrapes are weeks apart.
-  trendListings?: PriceListingPoint[]
+  // Rolling calendar year of observations for price charts.
+  trendListings: PriceListingPoint[]
 }
 
 export interface PriceListingPoint {
