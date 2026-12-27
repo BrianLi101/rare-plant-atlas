@@ -1,6 +1,6 @@
 {
   "slug": "anthurium-carlablackiae",
-  "lastUpdated": "2026-06-30",
+  "lastUpdated": "2026-12-27",
   "entries": [
     {
       "date": "2026-03-28",
@@ -347,6 +347,54 @@
       "price": 254.99,
       "priceHigh": 254.99,
       "available": false,
+      "growthStage": "plant",
+      "confidence": "high"
+    },
+    {
+      "date": "2026-12-27",
+      "sellerId": "nse-tropicals",
+      "sellerName": "NSE Tropicals",
+      "title": "Anthurium carlablackiae RA &#8220;prenumbered&#8221;",
+      "productUrl": "https://www.nsetropicals.com/product/5145-anthurium-carlablackiae-ra-10-x-og-2/",
+      "price": 75,
+      "priceHigh": 75,
+      "available": true,
+      "growthStage": "plant",
+      "confidence": "high"
+    },
+    {
+      "date": "2026-12-27",
+      "sellerId": "rare-plant-fairy",
+      "sellerName": "Rare Plant Fairy",
+      "title": "Anthurium Carlablackiae",
+      "productUrl": "https://www.rareplantfairy.com/products/anthurium-carlablackiae",
+      "price": 75,
+      "priceHigh": 75,
+      "available": true,
+      "growthStage": "plant",
+      "confidence": "high"
+    },
+    {
+      "date": "2026-12-27",
+      "sellerId": "carnivero",
+      "sellerName": "Carnivero",
+      "title": "Anthurium carlablackiae",
+      "productUrl": "https://www.carnivero.com/products/anthurium-carlablackiae",
+      "price": 52.49,
+      "priceHigh": 52.49,
+      "available": false,
+      "growthStage": "plant",
+      "confidence": "high"
+    },
+    {
+      "date": "2026-12-27",
+      "sellerId": "rare-foliage-plant-co",
+      "sellerName": "Rare Foliage Plant Co",
+      "title": "Anthurium Carlablackiae 4”",
+      "productUrl": "https://rarefoliageplantco.com/products/anthurium-carlablackiae-4-exact-plant",
+      "price": 134.99,
+      "priceHigh": 134.99,
+      "available": true,
       "growthStage": "plant",
       "confidence": "high"
     }

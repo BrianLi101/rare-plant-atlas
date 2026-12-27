@@ -6,6 +6,25 @@ We built this for collectors — people who already know their Philodendrons fro
 
 We built something cinematic. Each plant page is designed to give you a true feel for the plant: how it grows, what a healthy specimen looks like across leaf stages, how variegation expresses and stabilizes, how it propagates, and what it realistically costs to acquire and maintain. An experience that is detailed enough to be genuinely useful to anyone growing or considering a plant, and beautiful enough to do justice to the plants.
 
+## Updating prices
+
+Run `pnpm prices:snapshot` from the project root. The configured stores use
+Shopify's [Storefront API](https://shopify.dev/docs/api/storefront/2026-07)
+and WooCommerce. No API key is needed for these stores.
+
+1. Press Enter for today (UTC), or select a saved snapshot by date.
+2. If a run was interrupted, choose `y` to fetch missing stores. If the snapshot
+   is already complete, choose `n` to reuse it. Each completed store is saved
+   locally under `data/prices/snapshots/`.
+3. Choose `all` or a single plant. Review the listings and confirm each plant
+   with `y`. Each confirmation replaces that date's entries for the plant.
+   Enter `q` to stop. Earlier confirmations are kept.
+
+The script rebuilds `data/prices/aggregate.json` after confirmed updates.
+To preview a saved day's matches without writing history, run
+`pnpm prices:backfill --from YYYY-MM-DD --to YYYY-MM-DD --dry-run`
+with the same date in both places.
+
 ## SEO & GEO TODO
 
 - [ ] Create a dedicated OG image (1200x630) with site name and plant imagery for social shares and AI link previews

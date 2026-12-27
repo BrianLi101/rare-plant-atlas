@@ -1,6 +1,6 @@
 {
   "slug": "philodendron-gloriosum-variegated-type-1",
-  "lastUpdated": "2026-05-24",
+  "lastUpdated": "2026-12-27",
   "entries": [
     {
       "date": "2026-03-28",
@@ -95,6 +95,42 @@
       "price": 295,
       "priceHigh": 295,
       "available": false,
+      "growthStage": "plant",
+      "confidence": "high"
+    },
+    {
+      "date": "2026-12-27",
+      "sellerId": "rare-plant-fairy",
+      "sellerName": "Rare Plant Fairy",
+      "title": "Philodendron Gloriosum Albo Variegated *Type 1* (wk44-U193)",
+      "productUrl": "https://www.rareplantfairy.com/products/philodendron-gloriosum-albo-variegated-type-1-u193",
+      "price": 1950,
+      "priceHigh": 1950,
+      "available": true,
+      "growthStage": "plant",
+      "confidence": "high"
+    },
+    {
+      "date": "2026-12-27",
+      "sellerId": "rare-plant-fairy",
+      "sellerName": "Rare Plant Fairy",
+      "title": "Philodendron Gloriosum Albo Variegated *Type 1* (wk45-U202)",
+      "productUrl": "https://www.rareplantfairy.com/products/philodendron-gloriosum-albo-variegated-type-1-u202",
+      "price": 1950,
+      "priceHigh": 1950,
+      "available": true,
+      "growthStage": "plant",
+      "confidence": "high"
+    },
+    {
+      "date": "2026-12-27",
+      "sellerId": "rare-plant-fairy",
+      "sellerName": "Rare Plant Fairy",
+      "title": "Philodendron Gloriosum Albo Variegated *Type 1* (wk52-U274)",
+      "productUrl": "https://www.rareplantfairy.com/products/philodendron-gloriosum-albo-variegated-type-1-u274",
+      "price": 1950,
+      "priceHigh": 1950,
+      "available": true,
       "growthStage": "plant",
       "confidence": "high"
     }

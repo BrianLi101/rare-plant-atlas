@@ -11,7 +11,7 @@ import type { PlantListing } from "@/data/types";
 import type { PriceSummary, GrowthStage } from "@/data/prices/types";
 import priceAggregate from "@/data/prices/aggregate.json";
 import { getPlantLabel, getPlantFullName, getPlantVariantLabel } from "@/data/identity";
-import { formatPlantPriceRangeForGlance, formatUsd } from "@/data/price";
+import { formatPlantPriceRangeForGlance, formatPriceDate, formatUsd } from "@/data/price";
 import {
   getPlantPlaceholderVariant,
   PlantPlaceholder,
@@ -270,13 +270,9 @@ function ListingCard({ listing }: { listing: PlantListing }) {
             className="inline-block w-[5px] h-[5px] rounded-full mr-1.5 align-middle"
             style={{ background: accent }}
           />
-          Updated{" "}
-          {listing.lastReviewed
-            ? listing.lastReviewed.toLocaleDateString("en-US", {
-                month: "short",
-                year: "numeric",
-              })
-            : "Recently"}
+          {summary?.lastSeen
+            ? `Updated ${formatPriceDate(summary.lastSeen)}`
+            : "No recent prices"}
         </span>
         <span className="text-[16px] text-cream/30 transition-transform duration-150 group-hover:translate-x-[3px] group-hover:text-cream/60">
           &rarr;

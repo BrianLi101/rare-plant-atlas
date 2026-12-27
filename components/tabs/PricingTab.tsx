@@ -15,7 +15,7 @@ import {
 import { Line } from "react-chartjs-2";
 import type { PriceSummary, GrowthStage } from "@/data/prices/types";
 import { TabContainer, TabHeader } from "./TabContainer";
-import { formatUsd } from "@/data/price";
+import { formatPriceDate, formatUsd } from "@/data/price";
 
 const GROWTH_STAGE_LABELS: Record<GrowthStage, string> = {
   tc: "Tissue Culture",
@@ -41,14 +41,6 @@ ChartJS.register(
 );
 
 // ─── Helpers ──────────────────────────────────────────────────────────────
-
-function fmtDate(iso: string) {
-  return new Date(iso).toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-  });
-}
 
 type ChartPoint = {
   x: string;
@@ -118,7 +110,7 @@ function PriceTrendChart({
   summary: PriceSummary;
 }) {
   const chartListings = useMemo(() => {
-    return [...summary.recentListings]
+    return [...(summary.trendListings ?? summary.recentListings)]
       .sort((a, b) => {
         if (a.date !== b.date) return a.date.localeCompare(b.date);
         return a.price - b.price;
@@ -128,10 +120,7 @@ function PriceTrendChart({
   const labels = useMemo(() => {
     return Array.from(new Set(chartListings.map((listing) => listing.date))).map(
       (date) =>
-        new Date(date).toLocaleDateString("en-US", {
-          month: "short",
-          day: "numeric",
-        }),
+        formatPriceDate(date, false),
     );
   }, [chartListings]);
 
@@ -145,10 +134,7 @@ function PriceTrendChart({
       return [{
         label: GROWTH_STAGE_LABELS[stage],
         data: listings.map((listing) => ({
-          x: new Date(listing.date).toLocaleDateString("en-US", {
-            month: "short",
-            day: "numeric",
-          }),
+          x: formatPriceDate(listing.date, false),
           y: listing.price,
           sellerName: listing.sellerName,
           date: listing.date,
@@ -180,7 +166,7 @@ function PriceTrendChart({
         callbacks: {
           title: (items) => {
             const first = items[0]?.raw as { date?: string } | undefined;
-            return first?.date ? fmtDate(first.date) : "";
+            return first?.date ? formatPriceDate(first.date) : "";
           },
           label: (ctx) => {
             const point = ctx.raw as
@@ -295,7 +281,7 @@ export function PricingTab({
               </p>
               {summary.lastSeen && (
                 <p className="text-[11px] text-cream/15 mt-1.5">
-                  Since {fmtDate(summary.lastSeen)}
+                  Last observed {formatPriceDate(summary.lastSeen)}
                 </p>
               )}
             </div>
@@ -336,7 +322,7 @@ export function PricingTab({
             </div>
             {summary.lastSeen && (
               <p className="mt-3 pt-3 border-t border-cream/[0.05] text-[11px] text-cream/15">
-                Last checked {fmtDate(summary.lastSeen)}
+                Last checked {formatPriceDate(summary.lastSeen)}
               </p>
             )}
           </div>

@@ -1,6 +1,6 @@
 {
   "slug": "monstera-white-lava",
-  "lastUpdated": "2026-06-30",
+  "lastUpdated": "2026-12-27",
   "entries": [
     {
       "date": "2026-03-28",
@@ -430,6 +430,66 @@
       "productUrl": "https://aroidmarket.com/products/monstera-white-lava",
       "price": 346,
       "priceHigh": 346,
+      "available": true,
+      "growthStage": "plant",
+      "confidence": "high"
+    },
+    {
+      "date": "2026-12-27",
+      "sellerId": "rare-plant-fairy",
+      "sellerName": "Rare Plant Fairy",
+      "title": "Monstera Deliciosa 'White Lava' (wk45-U206)",
+      "productUrl": "https://www.rareplantfairy.com/products/monstera-deliciosa-white-lava-u206",
+      "price": 550,
+      "priceHigh": 550,
+      "available": true,
+      "growthStage": "plant",
+      "confidence": "high"
+    },
+    {
+      "date": "2026-12-27",
+      "sellerId": "rare-plant-fairy",
+      "sellerName": "Rare Plant Fairy",
+      "title": "Monstera Deliciosa 'White Lava' (wk52-U297)",
+      "productUrl": "https://www.rareplantfairy.com/products/monstera-deliciosa-white-lava-u297",
+      "price": 550,
+      "priceHigh": 550,
+      "available": true,
+      "growthStage": "plant",
+      "confidence": "high"
+    },
+    {
+      "date": "2026-12-27",
+      "sellerId": "rare-plant-fairy",
+      "sellerName": "Rare Plant Fairy",
+      "title": "Monstera Deliciosa 'White Lava' (wk52-U296)",
+      "productUrl": "https://www.rareplantfairy.com/products/monstera-deliciosa-white-lava-u296",
+      "price": 550,
+      "priceHigh": 550,
+      "available": true,
+      "growthStage": "plant",
+      "confidence": "high"
+    },
+    {
+      "date": "2026-12-27",
+      "sellerId": "rare-plant-fairy",
+      "sellerName": "Rare Plant Fairy",
+      "title": "Monstera Deliciosa 'White Lava' (wk52-U295)",
+      "productUrl": "https://www.rareplantfairy.com/products/monstera-deliciosa-white-lava-u295",
+      "price": 550,
+      "priceHigh": 550,
+      "available": false,
+      "growthStage": "plant",
+      "confidence": "high"
+    },
+    {
+      "date": "2026-12-27",
+      "sellerId": "aroid-market",
+      "sellerName": "Aroid Market",
+      "title": "Monstera white lava",
+      "productUrl": "https://aroidmarket.com/products/monstera-white-lava",
+      "price": 256,
+      "priceHigh": 256,
       "available": true,
       "growthStage": "plant",
       "confidence": "high"

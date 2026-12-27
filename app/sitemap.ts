@@ -20,6 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: baseUrl,
       lastModified: getLatestLastModified([
         "app/page.tsx",
+        "data/prices/aggregate.json",
         ...Object.values(plantSourceFiles),
         ...Object.values(listingSourceFiles),
       ]),
@@ -30,6 +31,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${baseUrl}/prices`,
       lastModified: getLatestLastModified([
         "app/prices/page.tsx",
+        "data/prices/aggregate.json",
         ...Object.values(plantSourceFiles),
         ...Object.values(listingSourceFiles),
       ]),
@@ -41,6 +43,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: getLatestLastModified([
         "app/plants/[slug]/page.tsx",
         plantSourceFiles[plant.identity.slug],
+        `data/prices/history/${plant.identity.slug}.json`,
       ]),
       changeFrequency: "monthly" as const,
       priority: 0.8,
@@ -50,6 +53,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: getLatestLastModified([
         "app/prices/[slug]/page.tsx",
         listingSourceFiles[listing.identity.slug],
+        `data/prices/history/${listing.identity.slug}.json`,
       ]),
       changeFrequency: "weekly" as const,
       priority: 0.7,

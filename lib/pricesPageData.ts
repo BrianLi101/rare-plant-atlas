@@ -1,4 +1,5 @@
 import fs from "fs";
+import { recentPriceTrend } from "./priceTrend";
 import path from "path";
 import { plants } from "@/data/plants";
 import { listings } from "@/data/listings";
@@ -62,11 +63,10 @@ export type PricesPagePlant = {
   stages: PricesPageStage[];
   tc: TissueCultureStatus;
   listingsCount: number;
-  change30d: number;
+  lastSeen: string | null;
+  change30d: number | null;
   history: number[];
 };
-
-const SNAPSHOT_DATE = new Date("2026-04-25");
 
 function median(xs: number[]): number {
   if (xs.length === 0) return 0;
@@ -75,88 +75,6 @@ function median(xs: number[]): number {
   return sorted.length % 2 === 0
     ? (sorted[mid - 1] + sorted[mid]) / 2
     : sorted[mid];
-}
-
-function daysBetween(a: Date, b: Date): number {
-  return Math.round((a.getTime() - b.getTime()) / (1000 * 60 * 60 * 24));
-}
-
-function dailyMedianSeries(
-  history: RawHistoryFile | undefined,
-  fallbackTypical: number,
-  days = 60,
-): number[] {
-  const series: number[] = [];
-
-  if (!history || history.entries.length === 0) {
-    return simulateHistory(fallbackTypical, days, 0);
-  }
-
-  const matureEntries = history.entries.filter(
-    (e) => e.growthStage === "plant",
-  );
-  const entries = matureEntries.length > 0 ? matureEntries : history.entries;
-
-  const byDay = new Map<number, number[]>();
-  for (const e of entries) {
-    const d = new Date(e.date);
-    const offset = daysBetween(SNAPSHOT_DATE, d);
-    if (offset < 0 || offset > days) continue;
-    const arr = byDay.get(offset) ?? [];
-    arr.push(e.price);
-    byDay.set(offset, arr);
-  }
-
-  let lastKnown = fallbackTypical;
-  for (let i = days; i >= 0; i--) {
-    const prices = byDay.get(i);
-    if (prices && prices.length > 0) {
-      lastKnown = median(prices);
-    }
-    series.push(lastKnown);
-  }
-
-  if (series.every((v) => v === fallbackTypical)) {
-    return simulateHistory(fallbackTypical, days, 0);
-  }
-
-  return series;
-}
-
-function simulateHistory(target: number, days: number, change90d: number): number[] {
-  const start = target / (1 + change90d / 100);
-  const out: number[] = [];
-  let seed = Math.floor(target) % 233280 || 17;
-  const rand = () => {
-    seed = (seed * 9301 + 49297) % 233280;
-    return seed / 233280;
-  };
-  for (let i = 0; i <= days; i++) {
-    const t = i / days;
-    const base = start + (target - start) * t;
-    const noise = (rand() - 0.5) * (target * 0.06);
-    const wobble = Math.sin(i * 0.4) * target * 0.02;
-    out.push(Math.max(target * 0.4, Math.round(base + noise + wobble)));
-  }
-  return out;
-}
-
-// Compares the median of the early half of observed listings to the late
-// half — more honest than fixed time windows when history is sparse.
-function computeChange30d(history: RawHistoryFile | undefined): number {
-  if (!history) return 0;
-  const matureEntries = history.entries.filter(
-    (e) => e.growthStage === "plant",
-  );
-  const entries = matureEntries.length > 0 ? matureEntries : history.entries;
-  if (entries.length < 4) return 0;
-
-  const sorted = entries.slice().sort((a, b) => a.date.localeCompare(b.date));
-  const mid = Math.floor(sorted.length / 2);
-  const earlyMed = median(sorted.slice(0, mid).map((e) => e.price));
-  const lateMed = median(sorted.slice(mid).map((e) => e.price));
-  if (earlyMed === 0) return 0;
-  return ((lateMed - earlyMed) / earlyMed) * 100;
 }
 
 function computeTypical(
@@ -189,9 +107,6 @@ function buildEntry(
   const slug = listing.identity.slug;
   const history = histories[slug];
   const typical = computeTypical(listing, history);
-
-  const series = dailyMedianSeries(history, typical, 60);
-  const change30d = computeChange30d(history);
 
   const summary = (priceAggregate as Record<string, PriceSummary>)[slug];
   const listingsCount =
@@ -243,8 +158,8 @@ function buildEntry(
     stages,
     tc: tcStatus,
     listingsCount,
-    change30d: +change30d.toFixed(1),
-    history: series,
+    lastSeen: summary?.lastSeen ?? null,
+    ...recentPriceTrend(summary?.recentListings ?? []),
   };
 }
 
@@ -269,7 +184,8 @@ export type PricesPageMarket = {
   total: number;
   totalListings: number;
   inTcCount: number;
-  avg30: number;
+  lastSeen: string | null;
+  avg30: number | null;
 };
 
 export function getPricesPageMarket(items: PricesPagePlant[]): PricesPageMarket {
@@ -278,12 +194,15 @@ export function getPricesPageMarket(items: PricesPagePlant[]): PricesPageMarket 
   const inTcCount = items.filter(
     (p) => p.tc === "limited" || p.tc === "widespread",
   ).length;
-  const avg30 =
-    total > 0 ? items.reduce((s, p) => s + p.change30d, 0) / total : 0;
+  const changes = items.flatMap((p) => p.change30d === null ? [] : [p.change30d]);
+  const dates = items.flatMap((p) => p.lastSeen ? [p.lastSeen] : []).sort();
   return {
     total,
     totalListings,
     inTcCount,
-    avg30: +avg30.toFixed(1),
+    lastSeen: dates[dates.length - 1] ?? null,
+    avg30: changes.length
+      ? +(changes.reduce((sum, value) => sum + value, 0) / changes.length).toFixed(1)
+      : null,
   };
 }

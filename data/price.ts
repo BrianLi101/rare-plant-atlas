@@ -24,3 +24,13 @@ export function formatPlantPriceRangeForGlance(priceRange: PlantPriceRange): str
 export function formatPriceRange(range: [number, number]): string {
   return `${formatUsd(range[0])}–${formatUsd(range[1])}`;
 }
+
+// Snapshot dates are UTC calendar days, regardless of the viewer's time zone.
+export function formatPriceDate(date: string | Date, showYear = true): string {
+  return new Date(date).toLocaleDateString("en-US", {
+    timeZone: "UTC",
+    month: "short",
+    day: "numeric",
+    year: showYear ? "numeric" : undefined,
+  });
+}

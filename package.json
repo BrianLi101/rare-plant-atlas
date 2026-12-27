@@ -10,9 +10,9 @@
     "start:prod": "next start",
     "lint": "next lint",
     "heroes:audit": "tsx scripts/audit-plant-heroes.ts",
-    "prices:snapshot": "npx tsx scripts/snapshot-prices.ts",
-    "prices:aggregate": "npx tsx scripts/aggregate-history.ts",
-    "prices:backfill": "npx tsx scripts/backfill-price-history.ts"
+    "prices:snapshot": "tsx scripts/snapshot-prices.ts",
+    "prices:aggregate": "tsx scripts/aggregate-history.ts",
+    "prices:backfill": "tsx scripts/backfill-price-history.ts"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",

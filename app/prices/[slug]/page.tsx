@@ -102,7 +102,7 @@ function buildRelatedCards(sourceSlug: string): RelatedCard[] {
       rarity: r.rarity,
       tagline: r.tagline,
       typical,
-      change30d: data?.change30d ?? 0,
+      change30d: data?.change30d ?? null,
       accent: r.colors.accent,
       genus: r.identity.genus,
     };
@@ -287,6 +287,9 @@ export default function PriceListingPage({
           </section>
         )}
 
+        {priceSummary?.lastSeen && (
+          <p>Prices last checked <time dateTime={priceSummary.lastSeen}>{priceSummary.lastSeen}</time></p>
+        )}
         {listing.lastReviewed && (
           <p>
             Last reviewed:{" "}

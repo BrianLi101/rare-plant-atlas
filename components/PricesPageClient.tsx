@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { formatPriceDate } from "@/data/price";
 import type { GrowthStage } from "@/data/prices/types";
 import type {
   PricesPagePlant,
@@ -161,7 +162,7 @@ export function PricesPageClient({ plants, market }: PricesPageClientProps) {
         xs.sort((a, b) => a.current.typical - b.current.typical);
         break;
       case "falling":
-        xs.sort((a, b) => a.change30d - b.change30d);
+        xs.sort((a, b) => (a.change30d ?? Infinity) - (b.change30d ?? Infinity));
         break;
       case "tc-gap":
         xs.sort((a, b) => {
@@ -179,7 +180,9 @@ export function PricesPageClient({ plants, market }: PricesPageClientProps) {
       {/* Hero */}
       <section className="pp-hero">
         <div className="pp-hero-inner">
-          <div className="pp-eyebrow">Price Index · Updated weekly</div>
+          <div className="pp-eyebrow">
+            Price Index{market.lastSeen && ` · Updated ${formatPriceDate(market.lastSeen)}`}
+          </div>
           <h1>
             What rare plants <em>actually</em> cost,
             <br />
@@ -219,12 +222,12 @@ export function PricesPageClient({ plants, market }: PricesPageClientProps) {
                 className="pp-hero-meta-num"
                 style={{
                   color:
-                    market.avg30 < 0
+                    (market.avg30 ?? 0) < 0
                       ? "var(--earth-300)"
                       : "var(--forest-300)",
                 }}
               >
-                {fmtPct(market.avg30)}
+                {market.avg30 === null ? "—" : fmtPct(market.avg30)}
               </div>
               <div className="pp-hero-meta-label">30-day mean</div>
             </div>
@@ -291,7 +294,7 @@ export function PricesPageClient({ plants, market }: PricesPageClientProps) {
             <div className="pp-empty">No cultivars match this filter.</div>
           )}
           {visible.map((p) => {
-            const falling = p.change30d < 0;
+            const falling = (p.change30d ?? 0) < 0;
             const tc = getTc(p);
             const tcStatus = p.tc;
             return (
@@ -380,8 +383,9 @@ export function PricesPageClient({ plants, market }: PricesPageClientProps) {
                     <span
                       className={`pp-card-delta ${falling ? "down" : "up"}`}
                     >
-                      {falling ? "↓" : "↑"} {Math.abs(p.change30d).toFixed(1)}%
-                      · 30d
+                      {p.change30d === null
+                        ? (p.lastSeen ? formatPriceDate(p.lastSeen) : "No recent prices")
+                        : `${fmtPct(p.change30d)} · 30d`}
                     </span>
                     <span className="pp-card-listings">
                       {p.listingsCount} listings

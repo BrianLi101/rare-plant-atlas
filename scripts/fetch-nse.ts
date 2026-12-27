@@ -6,7 +6,6 @@ import { fetchWithRetry } from "./fetch-utils";
 import type { RawListing } from "../data/prices/types";
 
 const NSE_STORE_API = "https://www.nsetropicals.com/wp-json/wc/store/v1/products";
-const PAGE_DELAY_MS = 1500;
 
 // Matches "1817 " or "0659 " — 3 or 4 digits followed by a space
 const SPECIMEN_ID_REGEX = /^(\d{3,4})\s+/;
@@ -37,7 +36,6 @@ export async function fetchNSEProducts(
     console.log(`  Fetching page ${page}...`);
 
     const res = await fetchWithRetry(url);
-    if (!res) break;
 
     const products = await res.json();
 
@@ -81,8 +79,6 @@ export async function fetchNSEProducts(
 
     if (products.length < 100) hasMore = false;
     else page++;
-
-    await new Promise((r) => setTimeout(r, PAGE_DELAY_MS));
   }
 
   return listings;

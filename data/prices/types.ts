@@ -40,6 +40,8 @@ export const SNAPSHOT_VERSION = 2
 export interface DailySnapshot {
   version: number
   date: string
+  // Sellers whose full catalog was fetched. Absent on older snapshots.
+  completedSellers?: string[]
   listings: RawListing[]
 }
 

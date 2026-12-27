@@ -1,6 +1,6 @@
 {
   "slug": "anthurium-delta-force",
-  "lastUpdated": "2026-06-30",
+  "lastUpdated": "2026-12-27",
   "entries": [
     {
       "date": "2026-03-28",
@@ -491,6 +491,138 @@
       "price": 99.99,
       "priceHigh": 99.99,
       "available": true,
+      "growthStage": "plant",
+      "confidence": "high"
+    },
+    {
+      "date": "2026-12-27",
+      "sellerId": "rare-plant-fairy",
+      "sellerName": "Rare Plant Fairy",
+      "title": "Anthurium 'Delta Force'",
+      "productUrl": "https://www.rareplantfairy.com/products/anthurium-delta-force-growers-choice",
+      "price": 95,
+      "priceHigh": 95,
+      "available": true,
+      "growthStage": "plant",
+      "confidence": "high"
+    },
+    {
+      "date": "2026-12-27",
+      "sellerId": "orange-lake-nursery",
+      "sellerName": "Orange Lake Nursery",
+      "title": "Anthurium Delta Force Hybrid (3in) -Growers Choice",
+      "productUrl": "https://orangelakenursery.com/products/anthurium-delta-force-hybrid-3in-growers-choice",
+      "price": 24.99,
+      "priceHigh": 24.99,
+      "available": true,
+      "growthStage": "plant",
+      "confidence": "high"
+    },
+    {
+      "date": "2026-12-27",
+      "sellerId": "orange-lake-nursery",
+      "sellerName": "Orange Lake Nursery",
+      "title": "Anthurium Delta Force Hybrid (3in) - 683",
+      "productUrl": "https://orangelakenursery.com/products/anthurium-delta-force-hybrid-3in-683",
+      "price": 24.99,
+      "priceHigh": 24.99,
+      "available": true,
+      "growthStage": "plant",
+      "confidence": "high"
+    },
+    {
+      "date": "2026-12-27",
+      "sellerId": "orange-lake-nursery",
+      "sellerName": "Orange Lake Nursery",
+      "title": "Anthurium Delta Force Hybrid (3in) - 685",
+      "productUrl": "https://orangelakenursery.com/products/anthurium-delta-force-hybrid-3in-685",
+      "price": 24.99,
+      "priceHigh": 24.99,
+      "available": false,
+      "growthStage": "plant",
+      "confidence": "high"
+    },
+    {
+      "date": "2026-12-27",
+      "sellerId": "orange-lake-nursery",
+      "sellerName": "Orange Lake Nursery",
+      "title": "Anthurium Delta Force Hybrid (3in) - 687",
+      "productUrl": "https://orangelakenursery.com/products/anthurium-delta-force-hybrid-3in-687",
+      "price": 24.99,
+      "priceHigh": 24.99,
+      "available": false,
+      "growthStage": "plant",
+      "confidence": "high"
+    },
+    {
+      "date": "2026-12-27",
+      "sellerId": "orange-lake-nursery",
+      "sellerName": "Orange Lake Nursery",
+      "title": "Anthurium Delta Force Hybrid (3in) - 688",
+      "productUrl": "https://orangelakenursery.com/products/anthurium-delta-force-hybrid-3in-688",
+      "price": 24.99,
+      "priceHigh": 24.99,
+      "available": true,
+      "growthStage": "plant",
+      "confidence": "high"
+    },
+    {
+      "date": "2026-12-27",
+      "sellerId": "orange-lake-nursery",
+      "sellerName": "Orange Lake Nursery",
+      "title": "Anthurium Delta Force Hybrid (3in) - 691",
+      "productUrl": "https://orangelakenursery.com/products/anthurium-delta-force-hybrid-3in-691",
+      "price": 24.99,
+      "priceHigh": 24.99,
+      "available": true,
+      "growthStage": "plant",
+      "confidence": "high"
+    },
+    {
+      "date": "2026-12-27",
+      "sellerId": "carnivero",
+      "sellerName": "Carnivero",
+      "title": "Anthurium 'Delta Force'",
+      "productUrl": "https://www.carnivero.com/products/anthurium-delta-force",
+      "price": 79.99,
+      "priceHigh": 87.99,
+      "available": false,
+      "growthStage": "plant",
+      "confidence": "high"
+    },
+    {
+      "date": "2026-12-27",
+      "sellerId": "rare-foliage-plant-co",
+      "sellerName": "Rare Foliage Plant Co",
+      "title": "Anthurium Delta Force 4\"",
+      "productUrl": "https://rarefoliageplantco.com/products/anthurium-delta-force-4-flowering-exact-plant",
+      "price": 99.99,
+      "priceHigh": 99.99,
+      "available": false,
+      "growthStage": "plant",
+      "confidence": "high"
+    },
+    {
+      "date": "2026-12-27",
+      "sellerId": "rare-foliage-plant-co",
+      "sellerName": "Rare Foliage Plant Co",
+      "title": "Anthurium Delta Force 3\"",
+      "productUrl": "https://rarefoliageplantco.com/products/anthurium-delta-force-3",
+      "price": 74.99,
+      "priceHigh": 74.99,
+      "available": false,
+      "growthStage": "plant",
+      "confidence": "high"
+    },
+    {
+      "date": "2026-12-27",
+      "sellerId": "rare-foliage-plant-co",
+      "sellerName": "Rare Foliage Plant Co",
+      "title": "Anthurium Delta Force 6” XL",
+      "productUrl": "https://rarefoliageplantco.com/products/anthurium-delta-force-6",
+      "price": 224.99,
+      "priceHigh": 224.99,
+      "available": false,
       "growthStage": "plant",
       "confidence": "high"
     }

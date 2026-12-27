@@ -17,7 +17,8 @@ import {
 import { Line } from "react-chartjs-2";
 import type { PlantListing, TissueCultureStatus } from "@/data/types";
 import type { PriceSummary, GrowthStage } from "@/data/prices/types";
-import { formatUsd } from "@/data/price";
+import { recentPriceTrend } from "@/lib/priceTrend";
+import { formatPriceDate, formatUsd } from "@/data/price";
 import {
   getPlantLabel,
   getPlantFullName,
@@ -55,7 +56,7 @@ export type RelatedCard = {
   rarity: string;
   tagline: string;
   typical: number;
-  change30d: number;
+  change30d: number | null;
   accent: string;
   genus: string;
 };
@@ -97,14 +98,6 @@ function fmtRange(lo: number, hi: number) {
 function fmtDelta(n: number) {
   const arrow = n > 0 ? "▲" : n < 0 ? "▼" : "◆";
   return `${arrow} ${Math.abs(n).toFixed(1)}%`;
-}
-
-function fmtShortDate(date: Date) {
-  return date.toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-  });
 }
 
 // ---------------------------------------------------------------------------
@@ -259,10 +252,7 @@ function PriceTrendChart({ summary }: { summary: PriceSummary }) {
 
   const labels = useMemo(() => {
     return Array.from(new Set(chartListings.map((l) => l.date))).map((date) =>
-      new Date(date).toLocaleDateString("en-US", {
-        month: "short",
-        day: "numeric",
-      }),
+      formatPriceDate(date, false),
     );
   }, [chartListings]);
 
@@ -275,10 +265,7 @@ function PriceTrendChart({ summary }: { summary: PriceSummary }) {
           {
             label: GROWTH_STAGE_LABELS[stage],
             data: ls.map((l) => ({
-              x: new Date(l.date).toLocaleDateString("en-US", {
-                month: "short",
-                day: "numeric",
-              }),
+              x: formatPriceDate(l.date, false),
               y: l.price,
               sellerName: l.sellerName,
               date: l.date,
@@ -311,11 +298,7 @@ function PriceTrendChart({ summary }: { summary: PriceSummary }) {
           title: (items) => {
             const first = items[0]?.raw as { date?: string } | undefined;
             return first?.date
-              ? new Date(first.date).toLocaleDateString("en-US", {
-                  month: "short",
-                  day: "numeric",
-                  year: "numeric",
-                })
+              ? formatPriceDate(first.date)
               : "";
           },
           label: (ctx) => {
@@ -499,9 +482,9 @@ function FAQ({
 
 function RelatedCardItem({ r }: { r: RelatedCard }) {
   const deltaClass =
-    r.change30d > 0
+    (r.change30d ?? 0) > 0
       ? "text-forest-300"
-      : r.change30d < -0.1
+      : (r.change30d ?? 0) < -0.1
       ? "text-earth-300"
       : "text-cream/30";
 
@@ -544,7 +527,7 @@ function RelatedCardItem({ r }: { r: RelatedCard }) {
             <small className="text-cream/30">typical</small>
           </div>
           <div className={`font-mono text-[11px] ${deltaClass}`}>
-            {fmtDelta(r.change30d)} 30d
+            {r.change30d === null ? null : `${fmtDelta(r.change30d)} 30d`}
           </div>
         </div>
       </div>
@@ -593,9 +576,7 @@ export function PriceListingClient({
   const listingsCount =
     priceSummary?.recentListings.length ?? priceSummary?.sellerCount ?? 0;
   const sellerCount = priceSummary?.sellerCount ?? uniqueListings.length;
-  const lastSeenDate = priceSummary?.lastSeen
-    ? new Date(priceSummary.lastSeen)
-    : listing.priceRange.lastObserved;
+  const lastSeenDate = priceSummary?.lastSeen ?? listing.priceRange.lastObserved;
 
   // Typical from summary if available, else mid-point
   const typical =
@@ -604,26 +585,10 @@ export function PriceListingClient({
       listing.priceRange.min * 0.55 + listing.priceRange.max * 0.45,
     );
 
-  // 30-day change derived from priceSummary listings (early-half vs late-half median)
-  const change30d = useMemo(() => {
-    if (!priceSummary) return 0;
-    const mature = priceSummary.recentListings.filter(
-      (l) => l.growthStage === "plant",
-    );
-    const entries = mature.length > 0 ? mature : priceSummary.recentListings;
-    if (entries.length < 4) return 0;
-    const sorted = [...entries].sort((a, b) => a.date.localeCompare(b.date));
-    const mid = Math.floor(sorted.length / 2);
-    const med = (xs: number[]) => {
-      const s = [...xs].sort((a, b) => a - b);
-      const m = Math.floor(s.length / 2);
-      return s.length % 2 === 0 ? (s[m - 1] + s[m]) / 2 : s[m];
-    };
-    const earlyMed = med(sorted.slice(0, mid).map((e) => e.price));
-    const lateMed = med(sorted.slice(mid).map((e) => e.price));
-    if (earlyMed === 0) return 0;
-    return +(((lateMed - earlyMed) / earlyMed) * 100).toFixed(1);
-  }, [priceSummary]);
+  const { change30d } = useMemo(
+    () => recentPriceTrend(priceSummary?.recentListings ?? []),
+    [priceSummary],
+  );
 
   const heroDisplayName = (() => {
     const id = listing.identity;
@@ -757,14 +722,14 @@ export function PriceListingClient({
                   <div
                     className={
                       "font-mono text-[22px] leading-tight " +
-                      (change30d > 0
+                      ((change30d ?? 0) > 0
                         ? "text-forest-300"
-                        : change30d < 0
+                        : (change30d ?? 0) < 0
                         ? "text-earth-300"
                         : "text-cream/50")
                     }
                   >
-                    {fmtDelta(change30d)}
+                    {change30d === null ? "—" : fmtDelta(change30d)}
                   </div>
                 </div>
                 <div>
@@ -823,7 +788,7 @@ export function PriceListingClient({
               },
               {
                 k: "Last Updated",
-                v: fmtShortDate(lastSeenDate),
+                v: formatPriceDate(lastSeenDate),
                 small: null,
                 vClass: "text-cream/50",
               },
@@ -909,7 +874,7 @@ export function PriceListingClient({
               </h2>
               {priceSummary?.lastSeen && (
                 <p className="font-mono text-[11px] tracking-[0.10em] uppercase text-cream/30">
-                  Last checked {fmtShortDate(new Date(priceSummary.lastSeen))}
+                  Last checked {formatPriceDate(priceSummary.lastSeen)}
                 </p>
               )}
             </div>
@@ -966,7 +931,7 @@ export function PriceListingClient({
           {sellerCount > 0 && (
             <>
               Tracked across {sellerCount} sellers · Updated{" "}
-              {fmtShortDate(lastSeenDate)} ·{" "}
+              {formatPriceDate(lastSeenDate)} ·{" "}
             </>
           )}
           <Link

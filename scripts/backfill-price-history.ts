@@ -2,6 +2,7 @@ import fs from "fs";
 import path from "path";
 import { normalizeListings } from "./match-listings";
 import { runAggregation } from "./aggregate-history";
+import { isMostlyMissing } from "./snapshot-coverage";
 import type {
   DailySnapshot,
   NormalizedListing,
@@ -166,6 +167,10 @@ function run() {
 
   for (const date of snapshotDates) {
     const snapshot = loadSnapshot(date);
+    if (isMostlyMissing(snapshot)) {
+      console.log(`Skipping ${date}: most stores are missing`);
+      continue;
+    }
     const normalized = normalizeListings(snapshot.listings).filter((listing) =>
       options.slugs.size === 0 ? true : options.slugs.has(listing.slug),
     );
@@ -182,7 +187,7 @@ function run() {
     for (const [slug, entries] of Array.from(bySlug.entries())) {
       const history = histories.get(slug) ?? readHistory(slug);
       const stats = applySnapshotEntries(history, date, entries);
-      history.lastUpdated = snapshot.date;
+      history.lastUpdated = history.entries[history.entries.length - 1].date;
       histories.set(slug, history);
 
       const current = summary.get(slug) ?? { dates: 0, entries: 0, replaced: 0 };
