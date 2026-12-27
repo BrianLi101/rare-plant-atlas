@@ -124,7 +124,7 @@ function CinematicPanel({
   const bg = BGSRC[panel.id] ?? BGSRC.hero;
 
   return (
-    <section className="relative overflow-hidden flex flex-col justify-end h-[100svh] snap-start snap-always">
+    <section className="relative overflow-hidden flex flex-col justify-end h-[calc(100svh-var(--banner-height))] snap-start snap-always">
       <div className="absolute inset-0">
         {panel.image ? (
           <>
@@ -190,7 +190,7 @@ function CinematicPanel({
 // ---------------------------------------------------------------------------
 function AtAGlance({ plant }: { plant: PlantFile }) {
   return (
-    <section className="relative bg-deep border-t border-cream/[0.08] min-h-[100svh] snap-start snap-always flex flex-col justify-center">
+    <section className="relative bg-deep border-t border-cream/[0.08] min-h-[calc(100svh-var(--banner-height))] snap-start snap-always flex flex-col justify-center">
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_55%_at_50%_50%,rgba(25,65,32,0.18)_0%,transparent_70%)]" />
       <div className="relative z-10 pt-16 pb-[52px] px-6 lg:pt-20 lg:pb-20 lg:px-14 max-w-[860px] lg:mx-auto">
         <p className="text-[9px] tracking-[0.42em] uppercase text-earth-300/50 mb-3.5">At a glance</p>
@@ -337,7 +337,7 @@ function PlantFileHeader({
       {visible && (
         <motion.div
           ref={headerRef}
-          className="fixed top-0 left-0 right-0 z-50 lg:hidden"
+          className="fixed top-[var(--banner-height)] left-0 right-0 z-50 lg:hidden"
           initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.25 }}
         >
           <div className="bg-[rgba(15,15,15,0.98)] border-b border-cream/[0.08]">
@@ -414,7 +414,7 @@ function DetailsSection({
   }, [active, detailsRef, mainRef]);
 
   return (
-    <section ref={detailsRef} className="min-h-[100svh] snap-start snap-always border-t border-cream/[0.08] flex flex-col">
+    <section ref={detailsRef} className="min-h-[calc(100svh-var(--banner-height))] snap-start snap-always border-t border-cream/[0.08] flex flex-col">
       <div className="lg:flex flex-1">
         <div className="hidden lg:block">
           <Sidebar active={active} onSelect={onSelect} plant={plant} tabs={tabs} />
@@ -481,7 +481,7 @@ export function PlantDetailClient({ plant }: { plant: PlantFile }) {
         tabs={tabs}
         onHeightChange={setMobileHeaderHeight}
       />
-      <main ref={mainRef} className="h-[100svh] overflow-y-auto snap-y snap-mandatory hide-scrollbar">
+      <main ref={mainRef} className="h-[calc(100svh-var(--banner-height))] overflow-y-auto snap-y snap-mandatory hide-scrollbar">
         {plant.panels.map((panel, i) => (
           <CinematicPanel
             key={panel.id}

@@ -3,7 +3,7 @@ import Link from "next/link";
 export function Navigation({ fixed = true }: { fixed?: boolean }) {
   return (
     <nav
-      className={`${fixed ? "fixed" : "absolute"} top-0 left-0 right-0 z-50`}
+      className={`${fixed ? "fixed top-[var(--banner-height)]" : "absolute top-0"} left-0 right-0 z-50`}
     >
       <div
         className="absolute inset-0 pointer-events-none"

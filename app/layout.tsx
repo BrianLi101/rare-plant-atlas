@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Inter, Playfair_Display, Cormorant_Garamond, DM_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
+import { AnypotBanner } from "@/components/AnypotBanner";
+import { bannerInitScript } from "@/lib/anypotBanner";
 import "./globals.css";
 
 const inter = Inter({
@@ -75,12 +77,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${inter.variable} ${playfair.variable} ${cormorant.variable} ${dmMono.variable}`}>
+    <html
+      lang="en"
+      className={`${inter.variable} ${playfair.variable} ${cormorant.variable} ${dmMono.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         <meta httpEquiv="content-language" content="en-us" />
+        <script dangerouslySetInnerHTML={{ __html: bannerInitScript }} />
       </head>
       <body className="font-sans">
-        {children}
+        <AnypotBanner />
+        {/* Positions each page's absolute nav below the banner */}
+        <div className="relative">{children}</div>
         <Analytics />
       </body>
     </html>
