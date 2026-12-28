@@ -1,6 +1,7 @@
 import fs from "fs";
 import path from "path";
 import { normalizeListings } from "./match-listings";
+import { getListingBySlug } from "../data/listings";
 import { runAggregation } from "./aggregate-history";
 import { isMostlyMissing } from "./snapshot-coverage";
 import type {
@@ -17,6 +18,7 @@ interface CliOptions {
   from?: string;
   to?: string;
   dryRun: boolean;
+  review?: string;
   slugs: Set<string>;
 }
 
@@ -28,6 +30,17 @@ function parseArgs(argv: string[]): CliOptions {
 
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
+
+    if (arg === "--review") {
+      const slug = argv[++i];
+      if (!slug || !getListingBySlug(slug)) {
+        throw new Error("Run pnpm prices:review <registered-listing-slug>");
+      }
+      options.review = slug;
+      options.dryRun = true;
+      options.slugs.add(slug);
+      continue;
+    }
 
     if (arg === "--dry-run") {
       options.dryRun = true;
@@ -143,10 +156,26 @@ function applySnapshotEntries(
   };
 }
 
+function reviewDate(date: string, matches: NormalizedListing[], history: PlantPriceHistory) {
+  const available = matches.filter((m) => m.available);
+  const sellers = new Set(available.map((m) => m.sellerId));
+  console.log(`\n${date} · ${matches.length} matches · ${available.length} in stock from ${sellers.size} sellers`);
+  for (const m of matches) {
+    const price = m.price === m.priceHigh ? `$${m.price}` : `$${m.price}–$${m.priceHigh}`;
+    console.log(`  ${m.available ? "in stock" : "sold out"} | ${m.growthStage} | ${price} | ${m.sellerName} | ${m.title} | ${m.productUrl}`);
+  }
+  for (const entry of history.entries.filter((e) => e.date === date)) {
+    if (!matches.some((m) => m.sellerId === entry.sellerId && m.productUrl === entry.productUrl)) {
+      const action = matches.length ? "Would remove" : "Would retain unmatched";
+      console.log(`  ${action} saved entry: ${entry.title} | ${entry.productUrl}`);
+    }
+  }
+}
+
 function run() {
   const options = parseArgs(process.argv.slice(2));
 
-  fs.mkdirSync(HISTORY_DIR, { recursive: true });
+  if (!options.dryRun) fs.mkdirSync(HISTORY_DIR, { recursive: true });
 
   const snapshotDates = listSnapshotDates(options);
   if (snapshotDates.length === 0) {
@@ -154,7 +183,7 @@ function run() {
     return;
   }
 
-  console.log(`Backfilling from ${snapshotDates.length} snapshot(s)`);
+  console.log(`${options.dryRun ? "Reviewing" : "Backfilling from"} ${snapshotDates.length} snapshot(s)`);
   if (options.slugs.size > 0) {
     console.log(`Slug filter: ${Array.from(options.slugs).join(", ")}`);
   }
@@ -163,6 +192,7 @@ function run() {
   }
 
   const histories = new Map<string, PlantPriceHistory>();
+  const reviewHistory = options.review ? readHistory(options.review) : undefined;
   const summary = new Map<string, { dates: number; entries: number; replaced: number }>();
 
   for (const date of snapshotDates) {
@@ -175,6 +205,9 @@ function run() {
       options.slugs.size === 0 ? true : options.slugs.has(listing.slug),
     );
 
+    if (reviewHistory) {
+      reviewDate(date, normalized.filter((m) => m.slug === options.review), reviewHistory);
+    }
     if (normalized.length === 0) continue;
 
     const bySlug = new Map<string, PriceEntry[]>();
@@ -208,7 +241,7 @@ function run() {
   )) {
     console.log(
       `${slug}: ${stats.entries} entries across ${stats.dates} date(s)` +
-        (stats.replaced > 0 ? `, replaced ${stats.replaced} existing date entries` : ""),
+        (stats.replaced > 0 ? `, ${options.dryRun ? "would replace" : "replaced"} ${stats.replaced} existing date entries` : ""),
     );
   }
 

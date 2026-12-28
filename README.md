@@ -6,6 +6,20 @@ We built this for collectors — people who already know their Philodendrons fro
 
 We built something cinematic. Each plant page is designed to give you a true feel for the plant: how it grows, what a healthy specimen looks like across leaf stages, how variegation expresses and stabilizes, how it propagates, and what it realistically costs to acquire and maintain. An experience that is detailed enough to be genuinely useful to anyone growing or considering a plant, and beautiful enough to do justice to the plants.
 
+## Adding a plant
+
+**Start with a price guide at `/prices/<slug>`.** Full profiles are for plants
+Brian has grown and can document with new photos and firsthand observations.
+
+Follow the [new price guide workflow](data/listings/README.md). It covers
+naming variegated forms, reviewing all saved prices, backfilling history,
+creating a matching illustration, and writing one buyer FAQ.
+
+Once the listing is registered, run `pnpm prices:review <slug>` to see the
+matching titles, prices, stock and sellers for each saved date without writing
+files. After review, `pnpm prices:backfill --slug <slug>` imports the matching
+history and rebuilds the price index.
+
 ## Updating prices
 
 Run `pnpm prices:snapshot` from the project root. The configured stores use
@@ -41,11 +55,10 @@ with the same date in both places.
 ### Cinematic panels are visual-first
 The `panels` content should focus on how the plant looks and feels in person. Prioritize visual qualities like leaf texture, variegation pattern, color contrast, shape, and flower presence. These sections are intentionally image-heavy, so copy should support what viewers are seeing (for example: dramatic foliage, beautiful leaves, striking blooms) rather than broad care instructions.
 
-## Future plant profiles
+## Future price guide candidates
 
-- [ ] Philodendron melanochrysum Variegated — compare marbling across juvenile and mature leaves.
+- [ ] Philodendron melanochrysum Variegated — separate general listings from named orange forms.
 - [ ] Philodendron ‘Florida Beauty’ — distinguish the cultivar from its many crosses.
-- [ ] Monstera deliciosa Mint — document trade names and small versus large forms.
-- [ ] Philodendron billietiae Variegated — expand the existing price listing into a full profile.
-- [ ] Anthurium luxurians ‘Albo Marble’ — look for documented specimens and comparable sales.
-- [ ] Alocasia ‘Dragon Scale’ Mint — compare mint, albo and aurea forms.
+- [ ] Monstera deliciosa Variegated Mint — document trade names and small versus large forms.
+- [ ] Anthurium luxurians Variegated ‘Albo Marble’ — look for comparable offers.
+- [ ] Alocasia ‘Dragon Scale’ Variegated Mint — compare mint, albo and aurea forms.

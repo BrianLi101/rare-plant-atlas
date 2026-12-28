@@ -12,6 +12,7 @@
     "heroes:audit": "tsx scripts/audit-plant-heroes.ts",
     "prices:snapshot": "tsx scripts/snapshot-prices.ts",
     "prices:aggregate": "tsx scripts/aggregate-history.ts",
+    "prices:review": "node --import tsx scripts/backfill-price-history.ts --review",
     "prices:backfill": "tsx scripts/backfill-price-history.ts"
   },
   "dependencies": {

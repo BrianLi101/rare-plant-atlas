@@ -1,41 +1,144 @@
-# FAQ Guidance
+# Add a plant to the price index
 
-FAQ sections on plant listing pages serve a dual purpose: they provide structured, scannable answers to the most common buyer questions (price, availability, value), and they significantly improve SEO and GEO performance by giving search engines and AI answer engines discrete, citable facts to surface directly in results. Since these FAQs are auto-generated from existing pricing data, they stay accurate as market conditions change without requiring manual upkeep.
+Use this workflow when someone asks to add a plant. A name and a reference photo
+are enough to start researching a **price guide**. Create a full guide only when
+Brian has grown the plant and has new original photos and firsthand observations
+to share. The [full profile guide](../plants/README.md) covers that separate task.
 
-Render all FAQs with `FAQPage` JSON-LD schema to enable Google FAQ rich results and direct citation by AI answer engines — the structured markup is as important as the content itself for GEO performance.
+Run commands from the repository root. Replace `<slug>` with the new listing slug.
 
-Below is guidance for auto-populating FAQs. Leverage existing data from the plant listing to populate its FAQs.
+## 1. Identify the plant and register a price listing
 
-## General Guidance
+1. Search [the listing registry](../listings.ts), existing profiles and seller
+   titles in `data/prices/snapshots/` for the name and spelling variants.
+   Check nursery sources online if the trade name is ambiguous. Reuse an existing
+   entry if it already covers this selection.
+2. For a variegated selection, include **Variegated** in the displayed name
+   and **variegated** in the slug, even when the color has a trade name.
+   Use the order `Genus Species Variegated Color` and
+   `genus-species-variegated-color`. Check the card, page heading and browser
+   title. Use a stable lowercase, hyphenated slug throughout.
+3. Copy the structure of [a standalone listing](hoya-grey-fairy.ts) into
+   `data/listings/<slug>.ts`. Export a `PlantListing` with matching identity
+   ID and slug, `fullProfileStatus: "none"`, factual SEO metadata and one
+   pricing FAQ. Replace all copied values. Omit the decorative tagline,
+   care advice and claims of personal growing experience.
+4. Import it in [data/listings.ts](../listings.ts), add it to `rawListings`
+   and map its slug in `listingSourceFiles`. Preserve the existing editorial
+   order unless a placement was requested. Leave `data/plants.ts` alone.
+   Update [public/llms.txt](../../public/llms.txt) and remove the completed
+   candidate from the [root README](../../README.md).
 
-- Monsteras are not worth it out of tissue culture unless you have an immense amount of patience. They usually grow quickly and cuttings spring up quickly but the growth rate is proportional to the thickness of the stem. Tissue culture monsteras take forever to grow so it is better to buy established plants given the risks of acclimating tissue culture and how fast monsteras propagate.
-- Once rare plants get to a low range of $30-$50, they can decrease in price but won't go much further down.
-- Plants available on Facebook Marketplace from local hobby growers tend to be 30% - 50% cheaper than the comparables from reputable online sellers who have additional operating costs for their businesses. These are riskier plants to buy if they are hard to identify, like any type of "mint" variegated monstera without a clear lineage. Plants that are hard to visually verify without established provenance are risky on Marketplace.
-- Alocasias come down in price pretty quickly given they produce corms, even if they are not yet available in tissue culture. With variegated alocasias, it usually makes more sense to purchase a small plant instead of an unsprouted corm since variegation can be unstable. 
+## 2. Check detection across the catalog
 
-## Specific Questions
+The [matcher](../../scripts/match-listings.ts) reads listing identities.
+Use `matchPhrases` for distinctive required terms, including the specific
+selection name when a color alone is ambiguous. These terms apply to aliases
+too. Use `mustExcludePhrases` for competing forms and crosses. Check the base
+listing’s rules so it cannot absorb the new variety.
 
+The public name can include “Variegated” even when a nursery omits that word.
+Use verified aliases for those titles. Keep generic color descriptions out of
+a named selection’s history unless the seller identifies that selection.
+Add positive and negative cases to [the matching tests](../../scripts/match-listings.test.ts).
 
-### Price & Value Questions (highest search intent)
+```sh
+pnpm prices:review <slug>
+```
 
-- "How much does [plant] cost?" → answer with your price range by stage (tc through specimen), noting the low/high; also indicate the lowest the plant has cost compared to the current listing's lowest price
+This read-only command runs the same matcher and coverage checks as backfill.
+It shows every eligible date, including dates with zero matches, plus each
+offer’s seller, title, URL, stage, stock and asking price. Check nearby names
+in the raw snapshots for missed matches. Correct the rules and repeat as needed.
 
-- "What is a fair price for [plant]?" → your market note + trend direction; use the lowest current listing price as a general indication of what the best available price could be
+## 3. Backfill all available dates
 
-- "Why is [plant] so expensive?" → rarity tier + supply scarcity note; if the plant is not available in tissue culture, note that this increases price; if the plant has unstable variegation, note that this also increases price
+```sh
+pnpm prices:backfill --slug <slug>
+```
 
-### Buying Guidance Questions (high GEO value — AI assistants love these)
+- Omit date limits to scan every saved snapshot. Keep the slug filter so
+  unrelated price histories stay untouched. Reuse the existing catalog first.
+- Snapshots are local and gitignored. If absent, look for the saved catalog
+  in the working checkout. Preserve any committed history. Report missing
+  dates and never invent prices or copy today’s price into earlier dates.
+- The script skips dates missing more than half the expected sellers. A date
+  with no matches contributes no new entries. **Matching dates are replaced.**
+  If review flags saved offers that would disappear, reconcile those records
+  before writing. Preserve verified manual entries.
+- Check `data/prices/history/<slug>.json` and the automatically rebuilt
+  `data/prices/aggregate.json`. Verify dates, sellers, stage and availability.
+  Set the listing’s USD `priceRange` and `lastObserved` from the reviewed data.
+  Use the aggregate’s current range when available. Label historical or
+  sold-out prices explicitly. If there is no credible price, report that gap
+  instead of publishing a placeholder amount.
 
-- "Where can I buy [plant]?" → your seller snapshot table (NSE Tropicals, Rare Plant Fairy, Etsy sellers, etc.)
+## 4. Create the artwork
 
-- "Is [plant] available as tissue culture?" → your TC variant availability + price
+Use a supplied photo first. Otherwise search online for a clear photo of the
+exact selection from an identifiable grower or nursery. Check that the source
+allows keeping the original in the repository and using it for an illustration.
+If needed, find another source or request a reference from Brian.
 
-- "What's the cheapest way to get [plant]?" → TC or cutting price vs. full grown comparison; if the plant's low-end price is under $100, note that it can likely also be found on Etsy or Facebook Marketplace
+Save the original bytes and filename under `references/plants/<slug>/`.
+Record the source page, creator and reuse terms alongside web-sourced photos.
+Keep originals outside `public/`. Inspect the photo before generating.
 
-- "Is a tissue culture [plant] worth buying?" → TC price vs. cutting price + note on establishment timeline
+Use the imagegen skill with the original as the subject reference. Compare
+against the [Pink Venom](../../public/plants/alocasia-venom-pink/hero.jpg)
+and [Grey Fairy](../../public/plants/hoya-grey-fairy/hero.jpg) illustrations.
+If supplying a second image for style, identify it as style only. Replace the
+bracketed text with details visible in the source photo.
 
-### Rarity Questions
+> Reinterpret the reference as an elegant contemporary botanical gouache
+> print for a rare plant atlas. Square composition. [Describe leaf count,
+> silhouette, pose, veins, colors and exact distribution of variegation.]
+> Keep the foliage faithfully recognizable, with the same markings and
+> proportions. Make it visibly illustrated. Simplify the light into broad
+> layered matte shapes with delicate drybrush edges, subtle colored pencil
+> strokes and luminous muted highlights. Restrained midcentury natural
+> history plate style, slightly stylized, tactile hand-painted surface.
+> Isolate the foliage on a uniform midnight forest green (#101e19) lightly
+> grainy paper ground. Center the entire subject at 85 percent of the canvas,
+> allowing breathing space around the entire contour. Exclude hands, pot,
+> room, other plants, lettering, logos, border, labels and props. No
+> photographic lighting, bokeh or 3D effects.
 
-- "Is [plant] rare?" → your rarity tier field; include a note about whether it is available in tissue culture, as TC availability significantly affects long-term scarcity
+Compare the result with the source for accuracy and with adjacent cards for
+scale, background and brushwork. Regenerate if it invents markings or changes
+the leaf shape. Export the illustration as a high-quality JPEG (quality 92)
+to `public/plants/<slug>/hero.jpg`. Set `images.hero` to
+`/plants/<slug>/hero.jpg`. Use the illustration on the site. If the reference
+is pending, use the existing placeholder and flag the missing hero.
 
-- "Is [plant] getting easier to find?" → trend direction + TC availability; if TC exists, note that supply typically increases over time as labs scale production
+## 5. Write one pricing FAQ
+
+Use one `Pricing` category with one item. Keep the answer to one or two sentences.
+
+> **What’s a reasonable price to pay?**
+>
+> Aim for $[low]–$[high]. We saw that range at [seller A] and [seller B] in [month year].
+
+Use recent, comparable in-stock offers for the same growth stage. Name only
+sellers that support the recommendation. Mention the size or stage if it
+changes the answer. Omit specimen IDs, individual plant stories, care tips,
+forecasts and extra questions. These are asking prices. Repeated snapshots
+of one listing do not establish multiple sales.
+
+For a single offer, say “Use $[price] as a reference. [Seller] listed it at
+that price in [month year].” Never imply agreement across sellers without
+evidence. Update the FAQ when the supporting prices change. The page uses
+the same FAQ data for its visible answer and structured markup.
+
+## 6. Verify the result
+
+```sh
+node --import tsx --test scripts/*.test.ts
+pnpm heroes:audit
+pnpm build
+```
+
+Check the homepage card, `/prices`, `/prices/<slug>`, genus page and sitemap.
+Confirm the guide has the right image, price, chart dates and one FAQ. Verify
+the canonical URL and that there is no new full profile. Report the local
+preview URL, matched dates, distinct sellers and any remaining gaps.
