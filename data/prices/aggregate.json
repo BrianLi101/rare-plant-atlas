@@ -2755,6 +2755,740 @@
       }
     ]
   },
+  "alocasia-regal-shields-variegated-albo": {
+    "slug": "alocasia-regal-shields-variegated-albo",
+    "currentMin": 149.99,
+    "currentMax": 450,
+    "allTimeMin": 59.99,
+    "allTimeMax": 999.99,
+    "lastSeen": "2026-12-27",
+    "sellerCount": 3,
+    "availableNow": true,
+    "recentListings": [
+      {
+        "sellerId": "orange-lake-nursery",
+        "sellerName": "Orange Lake Nursery",
+        "price": 59.99,
+        "priceHigh": 59.99,
+        "productUrl": "https://orangelakenursery.com/products/alocasia-regal-shield-albo-tissue-culture",
+        "growthStage": "tc",
+        "date": "2026-12-27",
+        "available": false
+      },
+      {
+        "sellerId": "rare-foliage-plant-co",
+        "sellerName": "Rare Foliage Plant Co",
+        "price": 219.99,
+        "priceHigh": 219.99,
+        "productUrl": "https://rarefoliageplantco.com/products/alocasia-regal-shield-albo-3-exact-plant",
+        "growthStage": "plant",
+        "date": "2026-12-27",
+        "available": true
+      },
+      {
+        "sellerId": "rare-foliage-plant-co",
+        "sellerName": "Rare Foliage Plant Co",
+        "price": 199.99,
+        "priceHigh": 199.99,
+        "productUrl": "https://rarefoliageplantco.com/products/alocasia-regal-shield-albo-3-exact-plant-1",
+        "growthStage": "plant",
+        "date": "2026-12-27",
+        "available": false
+      },
+      {
+        "sellerId": "rare-foliage-plant-co",
+        "sellerName": "Rare Foliage Plant Co",
+        "price": 299.99,
+        "priceHigh": 299.99,
+        "productUrl": "https://rarefoliageplantco.com/products/alocasia-regal-shield-albo-4-exact-plant",
+        "growthStage": "plant",
+        "date": "2026-12-27",
+        "available": false
+      },
+      {
+        "sellerId": "rare-foliage-plant-co",
+        "sellerName": "Rare Foliage Plant Co",
+        "price": 999.99,
+        "priceHigh": 999.99,
+        "productUrl": "https://rarefoliageplantco.com/products/alocasia-regal-shield-albo-6-xl-exact-plant",
+        "growthStage": "plant",
+        "date": "2026-12-27",
+        "available": false
+      },
+      {
+        "sellerId": "rare-foliage-plant-co",
+        "sellerName": "Rare Foliage Plant Co",
+        "price": 199.99,
+        "priceHigh": 199.99,
+        "productUrl": "https://rarefoliageplantco.com/products/alocasia-regal-shield-albo-variegated-2",
+        "growthStage": "plant",
+        "date": "2026-12-27",
+        "available": false
+      },
+      {
+        "sellerId": "rare-foliage-plant-co",
+        "sellerName": "Rare Foliage Plant Co",
+        "price": 149.99,
+        "priceHigh": 149.99,
+        "productUrl": "https://rarefoliageplantco.com/products/alocasia-regal-shield-albo-variegated-3-exact-plant",
+        "growthStage": "plant",
+        "date": "2026-12-27",
+        "available": true
+      },
+      {
+        "sellerId": "rare-foliage-plant-co",
+        "sellerName": "Rare Foliage Plant Co",
+        "price": 274.99,
+        "priceHigh": 274.99,
+        "productUrl": "https://rarefoliageplantco.com/products/alocasia-regal-shield-albo-variegated-3-exact-plant-1",
+        "growthStage": "plant",
+        "date": "2026-12-27",
+        "available": false
+      },
+      {
+        "sellerId": "rare-foliage-plant-co",
+        "sellerName": "Rare Foliage Plant Co",
+        "price": 199.99,
+        "priceHigh": 199.99,
+        "productUrl": "https://rarefoliageplantco.com/products/alocasia-regal-shield-albo-variegated-tissue-culture-pre-order",
+        "growthStage": "tc",
+        "date": "2026-12-27",
+        "available": false
+      },
+      {
+        "sellerId": "rare-plant-fairy",
+        "sellerName": "Rare Plant Fairy",
+        "price": 450,
+        "priceHigh": 450,
+        "productUrl": "https://www.rareplantfairy.com/products/alocasia-regal-shields-albo-variegated-l369",
+        "growthStage": "plant",
+        "date": "2026-12-27",
+        "available": true
+      },
+      {
+        "sellerId": "rare-plant-fairy",
+        "sellerName": "Rare Plant Fairy",
+        "price": 450,
+        "priceHigh": 450,
+        "productUrl": "https://www.rareplantfairy.com/products/alocasia-regal-shields-albo-variegated-l370",
+        "growthStage": "plant",
+        "date": "2026-12-27",
+        "available": true
+      },
+      {
+        "sellerId": "rare-plant-fairy",
+        "sellerName": "Rare Plant Fairy",
+        "price": 350,
+        "priceHigh": 350,
+        "productUrl": "https://www.rareplantfairy.com/products/alocasia-regal-shields-albo-variegated-l398",
+        "growthStage": "plant",
+        "date": "2026-12-27",
+        "available": true
+      },
+      {
+        "sellerId": "rare-plant-fairy",
+        "sellerName": "Rare Plant Fairy",
+        "price": 250,
+        "priceHigh": 250,
+        "productUrl": "https://www.rareplantfairy.com/products/alocasia-regal-shields-albo-variegated-l485",
+        "growthStage": "plant",
+        "date": "2026-12-27",
+        "available": true
+      },
+      {
+        "sellerId": "rare-plant-fairy",
+        "sellerName": "Rare Plant Fairy",
+        "price": 250,
+        "priceHigh": 250,
+        "productUrl": "https://www.rareplantfairy.com/products/alocasia-regal-shields-albo-variegated-l613",
+        "growthStage": "plant",
+        "date": "2026-12-27",
+        "available": true
+      },
+      {
+        "sellerId": "rare-plant-fairy",
+        "sellerName": "Rare Plant Fairy",
+        "price": 350,
+        "priceHigh": 350,
+        "productUrl": "https://www.rareplantfairy.com/products/alocasia-regal-shields-albo-variegated-u231",
+        "growthStage": "plant",
+        "date": "2026-12-27",
+        "available": true
+      }
+    ],
+    "trendListings": [
+      {
+        "sellerId": "rare-foliage-plant-co",
+        "sellerName": "Rare Foliage Plant Co",
+        "price": 499.99,
+        "priceHigh": 499.99,
+        "productUrl": "https://rarefoliageplantco.com/products/alocasia-regal-shield-albo-3-exact-plant",
+        "growthStage": "plant",
+        "date": "2026-03-28",
+        "available": false
+      },
+      {
+        "sellerId": "rare-foliage-plant-co",
+        "sellerName": "Rare Foliage Plant Co",
+        "price": 199.99,
+        "priceHigh": 199.99,
+        "productUrl": "https://rarefoliageplantco.com/products/alocasia-regal-shield-albo-variegated-tissue-culture-pre-order",
+        "growthStage": "tc",
+        "date": "2026-03-28",
+        "available": false
+      },
+      {
+        "sellerId": "rare-plant-fairy",
+        "sellerName": "Rare Plant Fairy",
+        "price": 795,
+        "priceHigh": 795,
+        "productUrl": "https://www.rareplantfairy.com/products/alocasia-regal-shield-albo-variegated-wk7-um",
+        "growthStage": "plant",
+        "date": "2026-03-28",
+        "available": false
+      },
+      {
+        "sellerId": "rare-plant-fairy",
+        "sellerName": "Rare Plant Fairy",
+        "price": 650,
+        "priceHigh": 650,
+        "productUrl": "https://www.rareplantfairy.com/products/alocasia-regal-shield-albo-variegated-wk8-ur",
+        "growthStage": "plant",
+        "date": "2026-03-28",
+        "available": true
+      },
+      {
+        "sellerId": "rare-plant-fairy",
+        "sellerName": "Rare Plant Fairy",
+        "price": 350,
+        "priceHigh": 350,
+        "productUrl": "https://www.rareplantfairy.com/products/alocasia-regal-shields-albo-variegated-wk12-r",
+        "growthStage": "plant",
+        "date": "2026-03-28",
+        "available": true
+      },
+      {
+        "sellerId": "rare-foliage-plant-co",
+        "sellerName": "Rare Foliage Plant Co",
+        "price": 499.99,
+        "priceHigh": 499.99,
+        "productUrl": "https://rarefoliageplantco.com/products/alocasia-regal-shield-albo-3-exact-plant",
+        "growthStage": "plant",
+        "date": "2026-04-09",
+        "available": false
+      },
+      {
+        "sellerId": "rare-foliage-plant-co",
+        "sellerName": "Rare Foliage Plant Co",
+        "price": 999.99,
+        "priceHigh": 999.99,
+        "productUrl": "https://rarefoliageplantco.com/products/alocasia-regal-shield-albo-6-xl-exact-plant",
+        "growthStage": "plant",
+        "date": "2026-04-09",
+        "available": false
+      },
+      {
+        "sellerId": "rare-foliage-plant-co",
+        "sellerName": "Rare Foliage Plant Co",
+        "price": 199.99,
+        "priceHigh": 199.99,
+        "productUrl": "https://rarefoliageplantco.com/products/alocasia-regal-shield-albo-variegated-tissue-culture-pre-order",
+        "growthStage": "tc",
+        "date": "2026-04-09",
+        "available": false
+      },
+      {
+        "sellerId": "rare-plant-fairy",
+        "sellerName": "Rare Plant Fairy",
+        "price": 350,
+        "priceHigh": 350,
+        "productUrl": "https://www.rareplantfairy.com/products/alocasia-regal-shields-albo-variegated-wk12-r",
+        "growthStage": "plant",
+        "date": "2026-04-09",
+        "available": true
+      },
+      {
+        "sellerId": "rare-plant-fairy",
+        "sellerName": "Rare Plant Fairy",
+        "price": 350,
+        "priceHigh": 350,
+        "productUrl": "https://www.rareplantfairy.com/products/alocasia-regal-shields-albo-variegated-wk14-b",
+        "growthStage": "plant",
+        "date": "2026-04-09",
+        "available": true
+      },
+      {
+        "sellerId": "rare-foliage-plant-co",
+        "sellerName": "Rare Foliage Plant Co",
+        "price": 499.99,
+        "priceHigh": 499.99,
+        "productUrl": "https://rarefoliageplantco.com/products/alocasia-regal-shield-albo-3-exact-plant",
+        "growthStage": "plant",
+        "date": "2026-04-19",
+        "available": false
+      },
+      {
+        "sellerId": "rare-foliage-plant-co",
+        "sellerName": "Rare Foliage Plant Co",
+        "price": 999.99,
+        "priceHigh": 999.99,
+        "productUrl": "https://rarefoliageplantco.com/products/alocasia-regal-shield-albo-6-xl-exact-plant",
+        "growthStage": "plant",
+        "date": "2026-04-19",
+        "available": false
+      },
+      {
+        "sellerId": "rare-foliage-plant-co",
+        "sellerName": "Rare Foliage Plant Co",
+        "price": 199.99,
+        "priceHigh": 199.99,
+        "productUrl": "https://rarefoliageplantco.com/products/alocasia-regal-shield-albo-variegated-tissue-culture-pre-order",
+        "growthStage": "tc",
+        "date": "2026-04-19",
+        "available": false
+      },
+      {
+        "sellerId": "rare-plant-fairy",
+        "sellerName": "Rare Plant Fairy",
+        "price": 350,
+        "priceHigh": 350,
+        "productUrl": "https://www.rareplantfairy.com/products/alocasia-regal-shields-albo-variegated-wk12-r",
+        "growthStage": "plant",
+        "date": "2026-04-19",
+        "available": true
+      },
+      {
+        "sellerId": "rare-plant-fairy",
+        "sellerName": "Rare Plant Fairy",
+        "price": 350,
+        "priceHigh": 350,
+        "productUrl": "https://www.rareplantfairy.com/products/alocasia-regal-shields-albo-variegated-wk14-b",
+        "growthStage": "plant",
+        "date": "2026-04-19",
+        "available": true
+      },
+      {
+        "sellerId": "rare-plant-fairy",
+        "sellerName": "Rare Plant Fairy",
+        "price": 350,
+        "priceHigh": 350,
+        "productUrl": "https://www.rareplantfairy.com/products/alocasia-regal-shields-albo-variegated-wk15-j",
+        "growthStage": "plant",
+        "date": "2026-04-19",
+        "available": true
+      },
+      {
+        "sellerId": "rare-foliage-plant-co",
+        "sellerName": "Rare Foliage Plant Co",
+        "price": 499.99,
+        "priceHigh": 499.99,
+        "productUrl": "https://rarefoliageplantco.com/products/alocasia-regal-shield-albo-3-exact-plant",
+        "growthStage": "plant",
+        "date": "2026-04-25",
+        "available": false
+      },
+      {
+        "sellerId": "rare-foliage-plant-co",
+        "sellerName": "Rare Foliage Plant Co",
+        "price": 999.99,
+        "priceHigh": 999.99,
+        "productUrl": "https://rarefoliageplantco.com/products/alocasia-regal-shield-albo-6-xl-exact-plant",
+        "growthStage": "plant",
+        "date": "2026-04-25",
+        "available": false
+      },
+      {
+        "sellerId": "rare-foliage-plant-co",
+        "sellerName": "Rare Foliage Plant Co",
+        "price": 199.99,
+        "priceHigh": 199.99,
+        "productUrl": "https://rarefoliageplantco.com/products/alocasia-regal-shield-albo-variegated-tissue-culture-pre-order",
+        "growthStage": "tc",
+        "date": "2026-04-25",
+        "available": false
+      },
+      {
+        "sellerId": "rare-plant-fairy",
+        "sellerName": "Rare Plant Fairy",
+        "price": 350,
+        "priceHigh": 350,
+        "productUrl": "https://www.rareplantfairy.com/products/alocasia-regal-shields-albo-variegated-wk12-r",
+        "growthStage": "plant",
+        "date": "2026-04-25",
+        "available": true
+      },
+      {
+        "sellerId": "rare-plant-fairy",
+        "sellerName": "Rare Plant Fairy",
+        "price": 350,
+        "priceHigh": 350,
+        "productUrl": "https://www.rareplantfairy.com/products/alocasia-regal-shields-albo-variegated-wk14-b",
+        "growthStage": "plant",
+        "date": "2026-04-25",
+        "available": true
+      },
+      {
+        "sellerId": "rare-plant-fairy",
+        "sellerName": "Rare Plant Fairy",
+        "price": 350,
+        "priceHigh": 350,
+        "productUrl": "https://www.rareplantfairy.com/products/alocasia-regal-shields-albo-variegated-wk15-j",
+        "growthStage": "plant",
+        "date": "2026-04-25",
+        "available": true
+      },
+      {
+        "sellerId": "rare-plant-fairy",
+        "sellerName": "Rare Plant Fairy",
+        "price": 350,
+        "priceHigh": 350,
+        "productUrl": "https://www.rareplantfairy.com/products/alocasia-regal-shields-albo-variegated-wk17-l",
+        "growthStage": "plant",
+        "date": "2026-04-25",
+        "available": true
+      },
+      {
+        "sellerId": "rare-foliage-plant-co",
+        "sellerName": "Rare Foliage Plant Co",
+        "price": 499.99,
+        "priceHigh": 499.99,
+        "productUrl": "https://rarefoliageplantco.com/products/alocasia-regal-shield-albo-3-exact-plant",
+        "growthStage": "plant",
+        "date": "2026-05-08",
+        "available": false
+      },
+      {
+        "sellerId": "rare-foliage-plant-co",
+        "sellerName": "Rare Foliage Plant Co",
+        "price": 999.99,
+        "priceHigh": 999.99,
+        "productUrl": "https://rarefoliageplantco.com/products/alocasia-regal-shield-albo-6-xl-exact-plant",
+        "growthStage": "plant",
+        "date": "2026-05-08",
+        "available": false
+      },
+      {
+        "sellerId": "rare-foliage-plant-co",
+        "sellerName": "Rare Foliage Plant Co",
+        "price": 189.99,
+        "priceHigh": 189.99,
+        "productUrl": "https://rarefoliageplantco.com/products/alocasia-regal-shield-albo-variegated-2",
+        "growthStage": "plant",
+        "date": "2026-05-08",
+        "available": true
+      },
+      {
+        "sellerId": "rare-foliage-plant-co",
+        "sellerName": "Rare Foliage Plant Co",
+        "price": 199.99,
+        "priceHigh": 199.99,
+        "productUrl": "https://rarefoliageplantco.com/products/alocasia-regal-shield-albo-variegated-tissue-culture-pre-order",
+        "growthStage": "tc",
+        "date": "2026-05-08",
+        "available": false
+      },
+      {
+        "sellerId": "rare-plant-fairy",
+        "sellerName": "Rare Plant Fairy",
+        "price": 350,
+        "priceHigh": 350,
+        "productUrl": "https://www.rareplantfairy.com/products/alocasia-regal-shields-albo-variegated-wk14-b",
+        "growthStage": "plant",
+        "date": "2026-05-08",
+        "available": true
+      },
+      {
+        "sellerId": "rare-plant-fairy",
+        "sellerName": "Rare Plant Fairy",
+        "price": 350,
+        "priceHigh": 350,
+        "productUrl": "https://www.rareplantfairy.com/products/alocasia-regal-shields-albo-variegated-wk15-j",
+        "growthStage": "plant",
+        "date": "2026-05-08",
+        "available": true
+      },
+      {
+        "sellerId": "rare-foliage-plant-co",
+        "sellerName": "Rare Foliage Plant Co",
+        "price": 499.99,
+        "priceHigh": 499.99,
+        "productUrl": "https://rarefoliageplantco.com/products/alocasia-regal-shield-albo-3-exact-plant",
+        "growthStage": "plant",
+        "date": "2026-05-24",
+        "available": false
+      },
+      {
+        "sellerId": "rare-foliage-plant-co",
+        "sellerName": "Rare Foliage Plant Co",
+        "price": 999.99,
+        "priceHigh": 999.99,
+        "productUrl": "https://rarefoliageplantco.com/products/alocasia-regal-shield-albo-6-xl-exact-plant",
+        "growthStage": "plant",
+        "date": "2026-05-24",
+        "available": false
+      },
+      {
+        "sellerId": "rare-foliage-plant-co",
+        "sellerName": "Rare Foliage Plant Co",
+        "price": 189.99,
+        "priceHigh": 189.99,
+        "productUrl": "https://rarefoliageplantco.com/products/alocasia-regal-shield-albo-variegated-2",
+        "growthStage": "plant",
+        "date": "2026-05-24",
+        "available": true
+      },
+      {
+        "sellerId": "rare-foliage-plant-co",
+        "sellerName": "Rare Foliage Plant Co",
+        "price": 199.99,
+        "priceHigh": 199.99,
+        "productUrl": "https://rarefoliageplantco.com/products/alocasia-regal-shield-albo-variegated-tissue-culture-pre-order",
+        "growthStage": "tc",
+        "date": "2026-05-24",
+        "available": false
+      },
+      {
+        "sellerId": "rare-plant-fairy",
+        "sellerName": "Rare Plant Fairy",
+        "price": 350,
+        "priceHigh": 350,
+        "productUrl": "https://www.rareplantfairy.com/products/alocasia-regal-shields-albo-variegated-wk14-b",
+        "growthStage": "plant",
+        "date": "2026-05-24",
+        "available": true
+      },
+      {
+        "sellerId": "rare-plant-fairy",
+        "sellerName": "Rare Plant Fairy",
+        "price": 350,
+        "priceHigh": 350,
+        "productUrl": "https://www.rareplantfairy.com/products/alocasia-regal-shields-albo-variegated-wk15-j",
+        "growthStage": "plant",
+        "date": "2026-05-24",
+        "available": true
+      },
+      {
+        "sellerId": "rare-foliage-plant-co",
+        "sellerName": "Rare Foliage Plant Co",
+        "price": 249.99,
+        "priceHigh": 249.99,
+        "productUrl": "https://rarefoliageplantco.com/products/alocasia-regal-shield-albo-3-exact-plant",
+        "growthStage": "plant",
+        "date": "2026-06-30",
+        "available": true
+      },
+      {
+        "sellerId": "rare-foliage-plant-co",
+        "sellerName": "Rare Foliage Plant Co",
+        "price": 199.99,
+        "priceHigh": 199.99,
+        "productUrl": "https://rarefoliageplantco.com/products/alocasia-regal-shield-albo-3-exact-plant-1",
+        "growthStage": "plant",
+        "date": "2026-06-30",
+        "available": false
+      },
+      {
+        "sellerId": "rare-foliage-plant-co",
+        "sellerName": "Rare Foliage Plant Co",
+        "price": 999.99,
+        "priceHigh": 999.99,
+        "productUrl": "https://rarefoliageplantco.com/products/alocasia-regal-shield-albo-6-xl-exact-plant",
+        "growthStage": "plant",
+        "date": "2026-06-30",
+        "available": false
+      },
+      {
+        "sellerId": "rare-foliage-plant-co",
+        "sellerName": "Rare Foliage Plant Co",
+        "price": 189.99,
+        "priceHigh": 189.99,
+        "productUrl": "https://rarefoliageplantco.com/products/alocasia-regal-shield-albo-variegated-2",
+        "growthStage": "plant",
+        "date": "2026-06-30",
+        "available": true
+      },
+      {
+        "sellerId": "rare-foliage-plant-co",
+        "sellerName": "Rare Foliage Plant Co",
+        "price": 274.99,
+        "priceHigh": 274.99,
+        "productUrl": "https://rarefoliageplantco.com/products/alocasia-regal-shield-albo-variegated-3-exact-plant-1",
+        "growthStage": "plant",
+        "date": "2026-06-30",
+        "available": false
+      },
+      {
+        "sellerId": "rare-foliage-plant-co",
+        "sellerName": "Rare Foliage Plant Co",
+        "price": 199.99,
+        "priceHigh": 199.99,
+        "productUrl": "https://rarefoliageplantco.com/products/alocasia-regal-shield-albo-variegated-tissue-culture-pre-order",
+        "growthStage": "tc",
+        "date": "2026-06-30",
+        "available": false
+      },
+      {
+        "sellerId": "rare-plant-fairy",
+        "sellerName": "Rare Plant Fairy",
+        "price": 250,
+        "priceHigh": 250,
+        "productUrl": "https://www.rareplantfairy.com/products/alocasia-regal-shields-albo-variegated-wk24-d",
+        "growthStage": "plant",
+        "date": "2026-06-30",
+        "available": true
+      },
+      {
+        "sellerId": "orange-lake-nursery",
+        "sellerName": "Orange Lake Nursery",
+        "price": 59.99,
+        "priceHigh": 59.99,
+        "productUrl": "https://orangelakenursery.com/products/alocasia-regal-shield-albo-tissue-culture",
+        "growthStage": "tc",
+        "date": "2026-12-27",
+        "available": false
+      },
+      {
+        "sellerId": "rare-foliage-plant-co",
+        "sellerName": "Rare Foliage Plant Co",
+        "price": 219.99,
+        "priceHigh": 219.99,
+        "productUrl": "https://rarefoliageplantco.com/products/alocasia-regal-shield-albo-3-exact-plant",
+        "growthStage": "plant",
+        "date": "2026-12-27",
+        "available": true
+      },
+      {
+        "sellerId": "rare-foliage-plant-co",
+        "sellerName": "Rare Foliage Plant Co",
+        "price": 199.99,
+        "priceHigh": 199.99,
+        "productUrl": "https://rarefoliageplantco.com/products/alocasia-regal-shield-albo-3-exact-plant-1",
+        "growthStage": "plant",
+        "date": "2026-12-27",
+        "available": false
+      },
+      {
+        "sellerId": "rare-foliage-plant-co",
+        "sellerName": "Rare Foliage Plant Co",
+        "price": 299.99,
+        "priceHigh": 299.99,
+        "productUrl": "https://rarefoliageplantco.com/products/alocasia-regal-shield-albo-4-exact-plant",
+        "growthStage": "plant",
+        "date": "2026-12-27",
+        "available": false
+      },
+      {
+        "sellerId": "rare-foliage-plant-co",
+        "sellerName": "Rare Foliage Plant Co",
+        "price": 999.99,
+        "priceHigh": 999.99,
+        "productUrl": "https://rarefoliageplantco.com/products/alocasia-regal-shield-albo-6-xl-exact-plant",
+        "growthStage": "plant",
+        "date": "2026-12-27",
+        "available": false
+      },
+      {
+        "sellerId": "rare-foliage-plant-co",
+        "sellerName": "Rare Foliage Plant Co",
+        "price": 199.99,
+        "priceHigh": 199.99,
+        "productUrl": "https://rarefoliageplantco.com/products/alocasia-regal-shield-albo-variegated-2",
+        "growthStage": "plant",
+        "date": "2026-12-27",
+        "available": false
+      },
+      {
+        "sellerId": "rare-foliage-plant-co",
+        "sellerName": "Rare Foliage Plant Co",
+        "price": 149.99,
+        "priceHigh": 149.99,
+        "productUrl": "https://rarefoliageplantco.com/products/alocasia-regal-shield-albo-variegated-3-exact-plant",
+        "growthStage": "plant",
+        "date": "2026-12-27",
+        "available": true
+      },
+      {
+        "sellerId": "rare-foliage-plant-co",
+        "sellerName": "Rare Foliage Plant Co",
+        "price": 274.99,
+        "priceHigh": 274.99,
+        "productUrl": "https://rarefoliageplantco.com/products/alocasia-regal-shield-albo-variegated-3-exact-plant-1",
+        "growthStage": "plant",
+        "date": "2026-12-27",
+        "available": false
+      },
+      {
+        "sellerId": "rare-foliage-plant-co",
+        "sellerName": "Rare Foliage Plant Co",
+        "price": 199.99,
+        "priceHigh": 199.99,
+        "productUrl": "https://rarefoliageplantco.com/products/alocasia-regal-shield-albo-variegated-tissue-culture-pre-order",
+        "growthStage": "tc",
+        "date": "2026-12-27",
+        "available": false
+      },
+      {
+        "sellerId": "rare-plant-fairy",
+        "sellerName": "Rare Plant Fairy",
+        "price": 450,
+        "priceHigh": 450,
+        "productUrl": "https://www.rareplantfairy.com/products/alocasia-regal-shields-albo-variegated-l369",
+        "growthStage": "plant",
+        "date": "2026-12-27",
+        "available": true
+      },
+      {
+        "sellerId": "rare-plant-fairy",
+        "sellerName": "Rare Plant Fairy",
+        "price": 450,
+        "priceHigh": 450,
+        "productUrl": "https://www.rareplantfairy.com/products/alocasia-regal-shields-albo-variegated-l370",
+        "growthStage": "plant",
+        "date": "2026-12-27",
+        "available": true
+      },
+      {
+        "sellerId": "rare-plant-fairy",
+        "sellerName": "Rare Plant Fairy",
+        "price": 350,
+        "priceHigh": 350,
+        "productUrl": "https://www.rareplantfairy.com/products/alocasia-regal-shields-albo-variegated-l398",
+        "growthStage": "plant",
+        "date": "2026-12-27",
+        "available": true
+      },
+      {
+        "sellerId": "rare-plant-fairy",
+        "sellerName": "Rare Plant Fairy",
+        "price": 250,
+        "priceHigh": 250,
+        "productUrl": "https://www.rareplantfairy.com/products/alocasia-regal-shields-albo-variegated-l485",
+        "growthStage": "plant",
+        "date": "2026-12-27",
+        "available": true
+      },
+      {
+        "sellerId": "rare-plant-fairy",
+        "sellerName": "Rare Plant Fairy",
+        "price": 250,
+        "priceHigh": 250,
+        "productUrl": "https://www.rareplantfairy.com/products/alocasia-regal-shields-albo-variegated-l613",
+        "growthStage": "plant",
+        "date": "2026-12-27",
+        "available": true
+      },
+      {
+        "sellerId": "rare-plant-fairy",
+        "sellerName": "Rare Plant Fairy",
+        "price": 350,
+        "priceHigh": 350,
+        "productUrl": "https://www.rareplantfairy.com/products/alocasia-regal-shields-albo-variegated-u231",
+        "growthStage": "plant",
+        "date": "2026-12-27",
+        "available": true
+      }
+    ]
+  },
   "alocasia-venom-pink": {
     "slug": "alocasia-venom-pink",
     "currentMin": 375,

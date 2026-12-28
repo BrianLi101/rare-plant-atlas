@@ -14,6 +14,9 @@ Brian has grown and can document with new photos and firsthand observations.
 Follow the [new price guide workflow](data/listings/README.md). It covers
 naming variegated forms, reviewing all saved prices, backfilling history,
 creating a matching illustration, and writing one buyer FAQ.
+If Brian provides only a name, automatically find a nursery photo of the
+exact selection and use imagegen to create the atlas illustration as
+described in the workflow.
 
 Once the listing is registered, run `pnpm prices:review <slug>` to see the
 matching titles, prices, stock and sellers for each saved date without writing

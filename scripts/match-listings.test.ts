@@ -47,3 +47,16 @@ test("Grey Fairy includes named Mathilde listings only", () => {
   assert.equal(match("Hoya Mathilde Silver"), null);
   assert.equal(match("Hoya Grey Fairy x Mathilde"), null);
 });
+
+test("Regal Shield and Regal Shields require explicit Albo and exclude mixed forms and crosses", () => {
+  const slug = "alocasia-regal-shields-variegated-albo";
+  assert.equal(match("Alocasia 'Regal Shields' Albo Variegated"), slug);
+  assert.equal(match("Alocasia 'Regal Shield' albo variegated (wk7-UM)"), slug);
+  assert.equal(match("Alocasia Regal Shield Albo 6” XL Exact Plant"), slug);
+  assert.equal(match("Alocasia Regal Shields Albo"), slug);
+  assert.equal(match("Alocasia Regal Shield"), null);
+  assert.equal(match("Alocasia Regal Shield Variegated"), null);
+  assert.equal(match("Alocasia 'Regal Shields' aurea variegated (wk11-R)"), null);
+  assert.equal(match("Alocasia 'Regal Shields' aurea/albo variegated"), null);
+  assert.equal(match("Alocasia Regal Shield Albo × Odora"), null);
+});

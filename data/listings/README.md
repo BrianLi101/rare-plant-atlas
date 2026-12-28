@@ -1,7 +1,7 @@
 # Add a plant to the price index
 
-Use this workflow when someone asks to add a plant. A name and a reference photo
-are enough to start researching a **price guide**. Create a full guide only when
+Use this workflow when someone asks to add a plant. A name alone is enough
+to create a **price guide**, including the artwork. Create a full guide only when
 Brian has grown the plant and has new original photos and firsthand observations
 to share. The [full profile guide](../plants/README.md) covers that separate task.
 
@@ -75,14 +75,18 @@ pnpm prices:backfill --slug <slug>
 
 ## 4. Create the artwork
 
-Use a supplied photo first. Otherwise search online for a clear photo of the
-exact selection from an identifiable grower or nursery. Check that the source
-allows keeping the original in the repository and using it for an illustration.
-If needed, find another source or request a reference from Brian.
+Use a supplied photo first. Otherwise automatically search online for a clear
+photo of the exact selection from an identifiable grower or nursery. Inspect
+the foliage and verify the selection against the seller's title. Try another
+source if the photo is unavailable, ambiguous or restricted. Proceed directly
+to imagegen without asking Brian to supply a photo or approve the reference.
 
-Save the original bytes and filename under `references/plants/<slug>/`.
-Record the source page, creator and reuse terms alongside web-sourced photos.
-Keep originals outside `public/`. Inspect the photo before generating.
+Record the source page, image URL, creator and known reuse terms in
+`references/plants/<slug>/README.md` for web references. Save the original
+bytes and filename there for supplied photos or when redistribution is
+permitted. If reuse terms are unclear, use a temporary botanical reference,
+keep only the source notes in the repository and compose a fresh illustration
+with a slightly different arrangement. Never publish the source photo.
 
 Use the imagegen skill with the original as the subject reference. Compare
 against the [Pink Venom](../../public/plants/alocasia-venom-pink/hero.jpg)

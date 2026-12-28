@@ -1,4 +1,5 @@
 import { orangeBonfire } from "./listings/philodendron-melanochrysum-orange-bonfire";
+import { regalShieldsAlbo } from "./listings/alocasia-regal-shields-variegated-albo";
 import { greyFairy } from "./listings/hoya-grey-fairy";
 import { latte } from "./listings/alocasia-cuprea-variegated-latte";
 import { venom } from "./listings/alocasia-venom";
@@ -85,6 +86,7 @@ const rawListings: PlantListing[] = [
   latte,
   orangeBonfire,
   greyFairy,
+  regalShieldsAlbo,
 ];
 
 export const listings: PlantListing[] =
@@ -95,6 +97,7 @@ export const standaloneListings = listings.filter(
 );
 
 export const listingSourceFiles: Record<string, string> = {
+  "alocasia-regal-shields-variegated-albo": "data/listings/alocasia-regal-shields-variegated-albo.ts",
   "hoya-grey-fairy": "data/listings/hoya-grey-fairy.ts",
   "philodendron-melanochrysum-orange-bonfire": "data/listings/philodendron-melanochrysum-orange-bonfire.ts",
   "alocasia-cuprea-variegated-latte": "data/listings/alocasia-cuprea-variegated-latte.ts",
