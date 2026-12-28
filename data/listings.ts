@@ -1,6 +1,6 @@
 import { orangeBonfire } from "./listings/philodendron-melanochrysum-orange-bonfire";
 import { greyFairy } from "./listings/hoya-grey-fairy";
-import { latte } from "./listings/alocasia-cuprea-latte";
+import { latte } from "./listings/alocasia-cuprea-variegated-latte";
 import { venom } from "./listings/alocasia-venom";
 import { pinkVenom } from "./listings/alocasia-venom-pink";
 import { pinkCuprea } from "./listings/alocasia-cuprea-variegated-pink";
@@ -97,7 +97,7 @@ export const standaloneListings = listings.filter(
 export const listingSourceFiles: Record<string, string> = {
   "hoya-grey-fairy": "data/listings/hoya-grey-fairy.ts",
   "philodendron-melanochrysum-orange-bonfire": "data/listings/philodendron-melanochrysum-orange-bonfire.ts",
-  "alocasia-cuprea-latte": "data/listings/alocasia-cuprea-latte.ts",
+  "alocasia-cuprea-variegated-latte": "data/listings/alocasia-cuprea-variegated-latte.ts",
   "alocasia-venom": "data/listings/alocasia-venom.ts",
   "alocasia-venom-pink": "data/listings/alocasia-venom-pink.ts",
   "alocasia-cuprea-variegated-pink": "data/listings/alocasia-cuprea-variegated-pink.ts",

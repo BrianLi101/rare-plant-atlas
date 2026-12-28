@@ -3,6 +3,15 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
+  async redirects() {
+    return [
+      {
+        source: "/prices/alocasia-cuprea-latte",
+        destination: "/prices/alocasia-cuprea-variegated-latte",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

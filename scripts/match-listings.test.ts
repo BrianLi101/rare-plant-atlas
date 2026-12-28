@@ -21,8 +21,8 @@ test("Cuprea requires explicit pink and accepts either mixed color order", () =>
     assert.equal(match("Alocasia 'Cuprea' " + color + " Variegated"), "alocasia-cuprea-variegated-pink");
   }
   assert.equal(match("Alocasia Cuprea variegated"), null);
-  assert.equal(match("Alocasia Cuprea Gold/Aurea/Caramel Latte Variegated"), "alocasia-cuprea-latte");
-  assert.equal(match("Alocasia Cuprea Latte 2” Exact Plant"), "alocasia-cuprea-latte");
+  assert.equal(match("Alocasia Cuprea Gold/Aurea/Caramel Latte Variegated"), "alocasia-cuprea-variegated-latte");
+  assert.equal(match("Alocasia Cuprea Latte 2” Exact Plant"), "alocasia-cuprea-variegated-latte");
   assert.equal(match("Alocasia Cuprea Pink Mint Variegated"), null);
 });
 

@@ -2,8 +2,8 @@ import type { PlantListing } from "../types";
 
 export const latte: PlantListing = {
   identity: {
-    id: "alocasia-cuprea-latte",
-    slug: "alocasia-cuprea-latte",
+    id: "alocasia-cuprea-variegated-latte",
+    slug: "alocasia-cuprea-variegated-latte",
     genus: "Alocasia",
     species: "cuprea", tradeName: "Alocasia Cuprea", variantLabel: "Caramel Latte",
     aliases: ["Cuprea Latte"], matchPhrases: ["alocasia", "cuprea", "latte"],
@@ -18,7 +18,7 @@ export const latte: PlantListing = {
     max: 950,
     lastObserved: new Date("2026-12-27"),
   },
-  images: { hero: "/plants/alocasia-cuprea-latte/hero.jpg" },
+  images: { hero: "/plants/alocasia-cuprea-variegated-latte/hero.jpg" },
   colors: {
     primary: "#2d2117",
     accent: "#e4b472",
