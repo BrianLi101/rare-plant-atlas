@@ -56,7 +56,6 @@ export type PricesPagePlant = {
   origin: string;
   rarity: string;
   rarityClass: string;
-  tagline: string;
   image: string | null;
   accent: string;
   current: { min: number; typical: number; max: number };
@@ -147,7 +146,6 @@ function buildEntry(
     origin: listing.origin,
     rarity: listing.rarity,
     rarityClass: rarityToClass(listing.rarity),
-    tagline: listing.tagline,
     image: listing.images.hero ?? null,
     accent: listing.colors.accent,
     current: {

@@ -232,9 +232,11 @@ function ListingCard({ listing }: { listing: PlantListing }) {
             </span>
           )}
         </div>
-        <div className="font-body text-[0.78rem] leading-relaxed opacity-85 mb-4" style={{ color: "#c4b89a" }}>
-          {listing.tagline}
-        </div>
+        {listing.tagline && (
+          <div className="font-body text-[0.78rem] leading-relaxed opacity-85 mb-4" style={{ color: "#c4b89a" }}>
+            {listing.tagline}
+          </div>
+        )}
 
         {/* Price chips per stage */}
         {stageRanges.length > 0 && (

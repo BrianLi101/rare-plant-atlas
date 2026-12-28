@@ -349,7 +349,7 @@ export interface ConservationSection {
 // ---------------------------------------------------------------------------
 export interface PlantListing {
   identity: PlantIdentity;
-  tagline: string;
+  tagline?: string;
   origin: string;
   family: string;
   rarity: PlantRarity;
@@ -397,6 +397,7 @@ export interface PlantListing {
 // Required base + optional sections (presence determines tab visibility)
 // ---------------------------------------------------------------------------
 export interface PlantFile extends PlantListing {
+  tagline: string;
   heroDescription: string;
   photos: PlantPhoto[];
   traits: string[];

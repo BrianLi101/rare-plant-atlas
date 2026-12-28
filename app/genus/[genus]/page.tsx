@@ -51,8 +51,12 @@ export function generateMetadata({ params }: { params: { genus: string } }) {
   const totalCount = genusPlants.length + genusListings.length;
   if (totalCount === 0) return { title: "Not Found" };
 
-  const title = `${genus} Varieties & Care Guide | Rare Plant Atlas`;
-  const description = `Explore ${totalCount} ${genus} varieties on Rare Plant Atlas. Compare rarity, pricing, care difficulty, and variegation across all ${genus} species in our collection.`;
+  const title = genusPlants.length
+    ? `${genus} Varieties & Care Guide | Rare Plant Atlas`
+    : `${genus} Price Guides | Rare Plant Atlas`;
+  const description = genusPlants.length
+    ? `Explore ${totalCount} ${genus} varieties on Rare Plant Atlas. Compare rarity, pricing, care difficulty, and variegation across all ${genus} species in our collection.`
+    : `Explore ${genus} asking prices, seller availability and price history on Rare Plant Atlas.`;
 
   return {
     title,
@@ -168,8 +172,9 @@ export default function GenusPage({ params }: { params: { genus: string } }) {
               }}
             >
               {totalCount} {genus} {totalCount === 1 ? "variety" : "varieties"} in
-              the Rare Plant Atlas collection. Compare rarity, pricing, and care
-              difficulty at a glance.
+              the Rare Plant Atlas collection. {genusPlants.length > 0
+                ? "Compare rarity, pricing, and care difficulty at a glance."
+                : "Explore asking prices and seller availability."}
             </p>
           </div>
         </div>
@@ -189,7 +194,7 @@ export default function GenusPage({ params }: { params: { genus: string } }) {
                   <th className="py-3 pr-4 font-normal">Plant</th>
                   <th className="py-3 pr-4 font-normal">Rarity</th>
                   <th className="py-3 pr-4 font-normal">Price</th>
-                  <th className="py-3 pr-4 font-normal">Difficulty</th>
+                  {genusPlants.length > 0 && <th className="py-3 pr-4 font-normal">Difficulty</th>}
                 </tr>
               </thead>
               <tbody>
@@ -271,12 +276,9 @@ export default function GenusPage({ params }: { params: { genus: string } }) {
                     >
                       {formatPlantPriceRangeForGlance(listing.priceRange)}
                     </td>
-                    <td
-                      className="py-3 pr-4 font-mono text-[10px] tracking-[0.1em]"
-                      style={{ color: "rgba(232,224,208,0.25)" }}
-                    >
-                      —
-                    </td>
+                    {genusPlants.length > 0 && (
+                      <td className="py-3 pr-4 font-mono text-[10px] text-cream/25">—</td>
+                    )}
                   </tr>
                 ))}
               </tbody>
@@ -376,12 +378,14 @@ export default function GenusPage({ params }: { params: { genus: string } }) {
                       Price Ref
                     </span>
                   </div>
-                  <div
-                    className="font-body text-[0.8rem] leading-relaxed opacity-70 line-clamp-2 mb-2"
-                    style={{ color: "#c4b89a" }}
-                  >
-                    {listing.tagline}
-                  </div>
+                  {listing.tagline && (
+                    <div
+                      className="font-body text-[0.8rem] leading-relaxed opacity-70 line-clamp-2 mb-2"
+                      style={{ color: "#c4b89a" }}
+                    >
+                      {listing.tagline}
+                    </div>
+                  )}
                   <div
                     className="font-mono text-[10px] tracking-[0.1em]"
                     style={{ color: "#c4b89a" }}
@@ -408,7 +412,7 @@ export default function GenusPage({ params }: { params: { genus: string } }) {
                 <th>Plant</th>
                 <th>Rarity</th>
                 <th>Price Range</th>
-                <th>Difficulty</th>
+                {genusPlants.length > 0 && <th>Difficulty</th>}
               </tr>
             </thead>
             <tbody>
@@ -442,7 +446,7 @@ export default function GenusPage({ params }: { params: { genus: string } }) {
                   <td>
                     {formatPlantPriceRangeForGlance(listing.priceRange)}
                   </td>
-                  <td>—</td>
+                  {genusPlants.length > 0 && <td>—</td>}
                 </tr>
               ))}
             </tbody>
@@ -462,7 +466,7 @@ export default function GenusPage({ params }: { params: { genus: string } }) {
             <section key={listing.identity.slug}>
               <h2>{getPlantLabel(listing)} (Price Reference)</h2>
               {listing.quickAnswer && <p>{listing.quickAnswer}</p>}
-              <p>{listing.tagline}</p>
+              {listing.tagline && <p>{listing.tagline}</p>}
               <p>Price range: {formatPlantPriceRangeForGlance(listing.priceRange)}</p>
               <a href={`/prices/${listing.identity.slug}`}>
                 View {getPlantLabel(listing)} pricing

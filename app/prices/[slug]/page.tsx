@@ -116,7 +116,7 @@ function buildProductJsonLd(listing: NonNullable<ReturnType<typeof getListingByS
     "@context": "https://schema.org",
     "@type": "Product",
     name: label,
-    description: listing.tagline,
+    description: listing.tagline ?? getSeoDescription(listing),
     url: `https://www.rareplantatlas.com/prices/${listing.identity.slug}`,
     image: listing.images.hero ?? listing.heroPhoto?.image ?? "/icon.png",
     category: "Rare Plants",
@@ -236,7 +236,7 @@ export default function PriceListingPage({
           </p>
         )}
 
-        <p>{listing.tagline}</p>
+        {listing.tagline && <p>{listing.tagline}</p>}
 
         <section>
           <h2>Price Range</h2>

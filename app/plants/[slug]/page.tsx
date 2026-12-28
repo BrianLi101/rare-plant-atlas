@@ -1,4 +1,5 @@
-import { notFound } from "next/navigation";
+import { getListingBySlug } from "@/data/listings";
+import { notFound, redirect } from "next/navigation";
 import { plants, getPlantBySlug } from "@/data/plants";
 import { getPlantLabel, getPlantScientificName } from "@/data/identity";
 import { formatUsd } from "@/data/price";
@@ -166,7 +167,10 @@ function buildFaqJsonLd(plant: ReturnType<typeof getPlantBySlug>) {
 
 export default function PlantPage({ params }: { params: { slug: string } }) {
   const plant = getPlantBySlug(params.slug);
-  if (!plant) notFound();
+  if (!plant) {
+    if (getListingBySlug(params.slug)) redirect(`/prices/${params.slug}`);
+    notFound();
+  }
 
   const label = getPlantLabel(plant);
   const scientificName = getPlantScientificName(plant);

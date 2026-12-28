@@ -18,7 +18,7 @@ function formatPlantPrice(amount: number, currency: PlantPriceRange["currency"])
 export function formatPlantPriceRangeForGlance(priceRange: PlantPriceRange): string {
   const min = formatPlantPrice(priceRange.min, priceRange.currency);
   const max = formatPlantPrice(priceRange.max, priceRange.currency);
-  return `${min}-${max}`;
+  return min === max ? min : `${min}-${max}`;
 }
 
 export function formatPriceRange(range: [number, number]): string {

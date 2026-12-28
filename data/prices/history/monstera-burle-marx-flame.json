@@ -123,6 +123,18 @@
       "confidence": "high"
     },
     {
+      "date": "2026-03-28",
+      "sellerId": "aroid-market",
+      "sellerName": "Aroid Market",
+      "title": "Monstera Burlemarx Flame",
+      "productUrl": "https://aroidmarket.com/products/monstera-burlemarx-flame",
+      "price": 201,
+      "priceHigh": 201,
+      "available": true,
+      "growthStage": "plant",
+      "confidence": "high"
+    },
+    {
       "date": "2026-04-09",
       "sellerId": "carnivero",
       "sellerName": "Carnivero",
@@ -243,6 +255,18 @@
       "confidence": "high"
     },
     {
+      "date": "2026-04-09",
+      "sellerId": "aroid-market",
+      "sellerName": "Aroid Market",
+      "title": "Monstera Burlemarx Flame",
+      "productUrl": "https://aroidmarket.com/products/monstera-burlemarx-flame",
+      "price": 201,
+      "priceHigh": 201,
+      "available": true,
+      "growthStage": "plant",
+      "confidence": "high"
+    },
+    {
       "date": "2026-04-19",
       "sellerId": "carnivero",
       "sellerName": "Carnivero",
@@ -358,6 +382,18 @@
       "productUrl": "https://www.rareplantfairy.com/products/monstera-burle-marx-flame-growers-choice",
       "price": 195,
       "priceHigh": 195,
+      "available": true,
+      "growthStage": "plant",
+      "confidence": "high"
+    },
+    {
+      "date": "2026-04-19",
+      "sellerId": "aroid-market",
+      "sellerName": "Aroid Market",
+      "title": "Monstera Burlemarx Flame",
+      "productUrl": "https://aroidmarket.com/products/monstera-burlemarx-flame",
+      "price": 201,
+      "priceHigh": 201,
       "available": true,
       "growthStage": "plant",
       "confidence": "high"
@@ -615,6 +651,18 @@
       "confidence": "high"
     },
     {
+      "date": "2026-04-25",
+      "sellerId": "aroid-market",
+      "sellerName": "Aroid Market",
+      "title": "Monstera Burlemarx Flame",
+      "productUrl": "https://aroidmarket.com/products/monstera-burlemarx-flame",
+      "price": 102,
+      "priceHigh": 102,
+      "available": true,
+      "growthStage": "plant",
+      "confidence": "high"
+    },
+    {
       "date": "2026-05-08",
       "sellerId": "rare-plant-fairy",
       "sellerName": "Rare Plant Fairy",
@@ -755,6 +803,18 @@
       "price": 649.99,
       "priceHigh": 649.99,
       "available": false,
+      "growthStage": "plant",
+      "confidence": "high"
+    },
+    {
+      "date": "2026-05-08",
+      "sellerId": "aroid-market",
+      "sellerName": "Aroid Market",
+      "title": "Monstera Burlemarx Flame",
+      "productUrl": "https://aroidmarket.com/products/monstera-burlemarx-flame",
+      "price": 102,
+      "priceHigh": 102,
+      "available": true,
       "growthStage": "plant",
       "confidence": "high"
     },
@@ -911,6 +971,18 @@
       "price": 649.99,
       "priceHigh": 649.99,
       "available": false,
+      "growthStage": "plant",
+      "confidence": "high"
+    },
+    {
+      "date": "2026-05-24",
+      "sellerId": "aroid-market",
+      "sellerName": "Aroid Market",
+      "title": "Monstera Burlemarx Flame",
+      "productUrl": "https://aroidmarket.com/products/monstera-burlemarx-flame",
+      "price": 102,
+      "priceHigh": 102,
+      "available": true,
       "growthStage": "plant",
       "confidence": "high"
     },
@@ -1083,37 +1155,25 @@
       "confidence": "high"
     },
     {
-      "date": "2026-12-27",
-      "sellerId": "rare-plant-fairy",
-      "sellerName": "Rare Plant Fairy",
-      "title": "Monstera 'Burle Marx Flame'",
-      "productUrl": "https://www.rareplantfairy.com/products/monstera-burle-marx-flame-growers-choice",
-      "price": 25,
-      "priceHigh": 130,
+      "date": "2026-06-30",
+      "sellerId": "aroid-market",
+      "sellerName": "Aroid Market",
+      "title": "Monstera Burlemarx Flame",
+      "productUrl": "https://aroidmarket.com/products/monstera-burlemarx-flame",
+      "price": 102,
+      "priceHigh": 102,
       "available": true,
       "growthStage": "plant",
       "confidence": "high"
     },
     {
       "date": "2026-12-27",
-      "sellerId": "rare-plant-fairy",
-      "sellerName": "Rare Plant Fairy",
-      "title": "Monstera 'Burle Marx Flame’ Aurea Variegated (wk44-U194)",
-      "productUrl": "https://www.rareplantfairy.com/products/monstera-burle-marx-flame-aurea-varigated-u194",
-      "price": 950,
-      "priceHigh": 950,
-      "available": true,
-      "growthStage": "plant",
-      "confidence": "high"
-    },
-    {
-      "date": "2026-12-27",
-      "sellerId": "rare-plant-fairy",
-      "sellerName": "Rare Plant Fairy",
-      "title": "Monstera 'Burle Marx Flame’ Lava Variegated (wk49-U238)",
-      "productUrl": "https://www.rareplantfairy.com/products/monstera-burle-marx-flame-aurea-variegated-u238",
-      "price": 2500,
-      "priceHigh": 2500,
+      "sellerId": "aroid-market",
+      "sellerName": "Aroid Market",
+      "title": "Monstera Burlemarx Flame",
+      "productUrl": "https://aroidmarket.com/products/monstera-burlemarx-flame",
+      "price": 102,
+      "priceHigh": 102,
       "available": true,
       "growthStage": "plant",
       "confidence": "high"
@@ -1128,18 +1188,6 @@
       "priceHigh": 5.99,
       "available": true,
       "growthStage": "tc",
-      "confidence": "high"
-    },
-    {
-      "date": "2026-12-27",
-      "sellerId": "orange-lake-nursery",
-      "sellerName": "Orange Lake Nursery",
-      "title": "Monstera Burle Marx Flame (3in)- Grower's Choice",
-      "productUrl": "https://orangelakenursery.com/products/monstera-burle-marx-flame-3in-growers-choice",
-      "price": 19.99,
-      "priceHigh": 19.99,
-      "available": true,
-      "growthStage": "plant",
       "confidence": "high"
     },
     {
@@ -1180,13 +1228,37 @@
     },
     {
       "date": "2026-12-27",
+      "sellerId": "orange-lake-nursery",
+      "sellerName": "Orange Lake Nursery",
+      "title": "Monstera Burle Marx Flame (3in)- Grower's Choice",
+      "productUrl": "https://orangelakenursery.com/products/monstera-burle-marx-flame-3in-growers-choice",
+      "price": 19.99,
+      "priceHigh": 19.99,
+      "available": true,
+      "growthStage": "plant",
+      "confidence": "high"
+    },
+    {
+      "date": "2026-12-27",
+      "sellerId": "rare-foliage-plant-co",
+      "sellerName": "Rare Foliage Plant Co",
+      "title": "Monstera Burle Marx Flame 3”",
+      "productUrl": "https://rarefoliageplantco.com/products/monstera-burle-marx-flame-3",
+      "price": 34.99,
+      "priceHigh": 34.99,
+      "available": false,
+      "growthStage": "plant",
+      "confidence": "high"
+    },
+    {
+      "date": "2026-12-27",
       "sellerId": "rare-foliage-plant-co",
       "sellerName": "Rare Foliage Plant Co",
       "title": "Monstera Burle Marx Flame 4”",
-      "productUrl": "https://rarefoliageplantco.com/products/monstera-burle-marx-flame-4-us-seller",
-      "price": 24.99,
-      "priceHigh": 24.99,
-      "available": true,
+      "productUrl": "https://rarefoliageplantco.com/products/monstera-burle-marx-flame-4",
+      "price": 499.99,
+      "priceHigh": 499.99,
+      "available": false,
       "growthStage": "plant",
       "confidence": "high"
     },
@@ -1218,18 +1290,6 @@
       "date": "2026-12-27",
       "sellerId": "rare-foliage-plant-co",
       "sellerName": "Rare Foliage Plant Co",
-      "title": "Monstera Burle Marx Flame 4”",
-      "productUrl": "https://rarefoliageplantco.com/products/monstera-burle-marx-flame-4",
-      "price": 499.99,
-      "priceHigh": 499.99,
-      "available": false,
-      "growthStage": "plant",
-      "confidence": "high"
-    },
-    {
-      "date": "2026-12-27",
-      "sellerId": "rare-foliage-plant-co",
-      "sellerName": "Rare Foliage Plant Co",
       "title": "Monstera Burle Marx Flame 4” Exact Plant",
       "productUrl": "https://rarefoliageplantco.com/products/monstera-burle-marx-flame-4-exact-plant-2",
       "price": 499.99,
@@ -1242,10 +1302,22 @@
       "date": "2026-12-27",
       "sellerId": "rare-foliage-plant-co",
       "sellerName": "Rare Foliage Plant Co",
-      "title": "Monstera Burle Marx Flame 3”",
-      "productUrl": "https://rarefoliageplantco.com/products/monstera-burle-marx-flame-3",
-      "price": 34.99,
-      "priceHigh": 34.99,
+      "title": "Monstera Burle Marx Flame 4”",
+      "productUrl": "https://rarefoliageplantco.com/products/monstera-burle-marx-flame-4-us-seller",
+      "price": 24.99,
+      "priceHigh": 24.99,
+      "available": true,
+      "growthStage": "plant",
+      "confidence": "high"
+    },
+    {
+      "date": "2026-12-27",
+      "sellerId": "rare-foliage-plant-co",
+      "sellerName": "Rare Foliage Plant Co",
+      "title": "Monstera Burle Marx Flame 4”",
+      "productUrl": "https://rarefoliageplantco.com/products/monstera-burle-marx-flame-5",
+      "price": 24.99,
+      "priceHigh": 24.99,
       "available": false,
       "growthStage": "plant",
       "confidence": "high"
@@ -1264,13 +1336,13 @@
     },
     {
       "date": "2026-12-27",
-      "sellerId": "rare-foliage-plant-co",
-      "sellerName": "Rare Foliage Plant Co",
-      "title": "Monstera Burle Marx Flame 4”",
-      "productUrl": "https://rarefoliageplantco.com/products/monstera-burle-marx-flame-5",
-      "price": 24.99,
-      "priceHigh": 24.99,
-      "available": false,
+      "sellerId": "rare-plant-fairy",
+      "sellerName": "Rare Plant Fairy",
+      "title": "Monstera 'Burle Marx Flame'",
+      "productUrl": "https://www.rareplantfairy.com/products/monstera-burle-marx-flame-growers-choice",
+      "price": 25,
+      "priceHigh": 130,
+      "available": true,
       "growthStage": "plant",
       "confidence": "high"
     }

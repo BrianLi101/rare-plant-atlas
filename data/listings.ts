@@ -1,3 +1,9 @@
+import { orangeBonfire } from "./listings/philodendron-melanochrysum-orange-bonfire";
+import { greyFairy } from "./listings/hoya-grey-fairy";
+import { latte } from "./listings/alocasia-cuprea-latte";
+import { venom } from "./listings/alocasia-venom";
+import { pinkVenom } from "./listings/alocasia-venom-pink";
+import { pinkCuprea } from "./listings/alocasia-cuprea-variegated-pink";
 export type { PlantListing } from "./types";
 
 import type { PlantListing } from "./types";
@@ -21,6 +27,12 @@ import { anthuriumCarlablackiae } from "./listings/anthurium-carlablackiae";
 import { alocasiaBlackVelvetVariegatedPinkListing } from "./listings/alocasia-black-velvet-variegated-pink";
 
 const editorialListingOrder = [
+  venom.identity.slug,
+  pinkVenom.identity.slug,
+  pinkCuprea.identity.slug,
+  latte.identity.slug,
+  orangeBonfire.identity.slug,
+  greyFairy.identity.slug,
   "monstera-albo",
   "monstera-devil-monster",
   "monstera-bulbasaur",
@@ -67,6 +79,12 @@ const rawListings: PlantListing[] = [
   philodendronBillietiaeVariegated,
   philodendronIlsemaniiVariegated,
   philodendronSpiritusSancti,
+  venom,
+  pinkVenom,
+  pinkCuprea,
+  latte,
+  orangeBonfire,
+  greyFairy,
 ];
 
 export const listings: PlantListing[] =
@@ -77,6 +95,12 @@ export const standaloneListings = listings.filter(
 );
 
 export const listingSourceFiles: Record<string, string> = {
+  "hoya-grey-fairy": "data/listings/hoya-grey-fairy.ts",
+  "philodendron-melanochrysum-orange-bonfire": "data/listings/philodendron-melanochrysum-orange-bonfire.ts",
+  "alocasia-cuprea-latte": "data/listings/alocasia-cuprea-latte.ts",
+  "alocasia-venom": "data/listings/alocasia-venom.ts",
+  "alocasia-venom-pink": "data/listings/alocasia-venom-pink.ts",
+  "alocasia-cuprea-variegated-pink": "data/listings/alocasia-cuprea-variegated-pink.ts",
   "philodendron-gloriosum-variegated-type-1": "data/listings/philodendron-gloriosum-variegated-type-1.ts",
   "philodendron-gloriosum-variegated-type-2": "data/listings/philodendron-gloriosum-variegated-type-2.ts",
   "anthurium-delta-force": "data/listings/anthurium-delta-force.ts",

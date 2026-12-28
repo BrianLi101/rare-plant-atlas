@@ -40,3 +40,12 @@ with the same date in both places.
 
 ### Cinematic panels are visual-first
 The `panels` content should focus on how the plant looks and feels in person. Prioritize visual qualities like leaf texture, variegation pattern, color contrast, shape, and flower presence. These sections are intentionally image-heavy, so copy should support what viewers are seeing (for example: dramatic foliage, beautiful leaves, striking blooms) rather than broad care instructions.
+
+## Future plant profiles
+
+- [ ] Philodendron melanochrysum Variegated — compare marbling across juvenile and mature leaves.
+- [ ] Philodendron ‘Florida Beauty’ — distinguish the cultivar from its many crosses.
+- [ ] Monstera deliciosa Mint — document trade names and small versus large forms.
+- [ ] Philodendron billietiae Variegated — expand the existing price listing into a full profile.
+- [ ] Anthurium luxurians ‘Albo Marble’ — look for documented specimens and comparable sales.
+- [ ] Alocasia ‘Dragon Scale’ Mint — compare mint, albo and aurea forms.

@@ -39,7 +39,7 @@ export type RelatedCard = {
   };
   image: string | null;
   rarity: string;
-  tagline: string;
+  tagline?: string;
   typical: number;
   change30d: number | null;
   accent: string;
@@ -62,6 +62,7 @@ const TC_LABEL: Record<TissueCultureStatus, string> = {
 // ---------------------------------------------------------------------------
 
 function fmtRange(lo: number, hi: number) {
+  if (lo === hi) return formatUsd(lo);
   return `${formatUsd(lo)} – ${formatUsd(hi)}`;
 }
 
@@ -223,29 +224,33 @@ function FAQ({
     <div className="grid grid-cols-1 lg:grid-cols-[200px_1fr] gap-7 lg:gap-14 items-start">
       <aside>
         <h2 className="font-serif font-normal text-[22px] leading-tight text-cream tracking-tight mb-4">
-          Common Questions
+          {categories.length === 1 && categories[0].items.length === 1 ? "Buying price" : "Common Questions"}
         </h2>
-        <p className="font-serif italic text-[14px] text-cream/50 mb-3.5 max-w-[200px] max-lg:max-w-none">
-          Browse by topic.
-        </p>
-        <div className="flex flex-col gap-1 max-lg:flex-row max-lg:overflow-x-auto max-lg:gap-2 max-lg:pb-1 max-lg:[&::-webkit-scrollbar]:hidden">
-          {categories.map((c, i) => (
-            <button
-              key={c.category}
-              onClick={() => setActiveCat(i)}
-              className={
-                "text-left font-mono text-[11px] tracking-[0.08em] uppercase py-2 transition-colors " +
-                "max-lg:flex-shrink-0 max-lg:px-3.5 max-lg:py-2 max-lg:rounded-full max-lg:border max-lg:border-cream/[0.12] max-lg:whitespace-nowrap " +
-                "lg:border-l-2 lg:pl-3 " +
-                (i === activeCat
-                  ? "text-cream lg:border-l-earth-300 max-lg:bg-cream max-lg:text-deep max-lg:border-cream"
-                  : "text-cream/40 hover:text-cream/60 lg:border-l-transparent")
-              }
-            >
-              {c.category}
-            </button>
-          ))}
-        </div>
+        {categories.length > 1 && (
+          <>
+            <p className="font-serif italic text-[14px] text-cream/50 mb-3.5 max-w-[200px] max-lg:max-w-none">
+              Browse by topic.
+            </p>
+            <div className="flex flex-col gap-1 max-lg:flex-row max-lg:overflow-x-auto max-lg:gap-2 max-lg:pb-1 max-lg:[&::-webkit-scrollbar]:hidden">
+              {categories.map((c, i) => (
+                <button
+                  key={c.category}
+                  onClick={() => setActiveCat(i)}
+                  className={
+                    "text-left font-mono text-[11px] tracking-[0.08em] uppercase py-2 transition-colors " +
+                    "max-lg:flex-shrink-0 max-lg:px-3.5 max-lg:py-2 max-lg:rounded-full max-lg:border max-lg:border-cream/[0.12] max-lg:whitespace-nowrap " +
+                    "lg:border-l-2 lg:pl-3 " +
+                    (i === activeCat
+                      ? "text-cream lg:border-l-earth-300 max-lg:bg-cream max-lg:text-deep max-lg:border-cream"
+                      : "text-cream/40 hover:text-cream/60 lg:border-l-transparent")
+                  }
+                >
+                  {c.category}
+                </button>
+              ))}
+            </div>
+          </>
+        )}
       </aside>
       <div>
         {categories.map((c, i) =>
@@ -314,9 +319,11 @@ function RelatedCardItem({ r }: { r: RelatedCard }) {
         <div className="font-serif font-normal text-[19px] text-cream leading-tight mb-1">
           <DisplayName name={r.displayName} />
         </div>
-        <div className="font-mono text-[11px] text-cream/40 leading-snug mb-3.5 line-clamp-2">
-          {r.tagline}
-        </div>
+        {r.tagline && (
+          <div className="font-mono text-[11px] text-cream/40 leading-snug mb-3.5 line-clamp-2">
+            {r.tagline}
+          </div>
+        )}
         <div className="flex justify-between items-center pt-3 border-t border-cream/[0.07]">
           <div className="font-mono text-[13px] text-cream">
             {formatUsd(r.typical)}{" "}
@@ -481,9 +488,11 @@ export function PriceListingClient({
                   )}
               </h1>
 
-              <p className="font-serif italic text-lg text-cream/50 leading-snug max-w-[480px] mb-7">
-                {listing.tagline}
-              </p>
+              {listing.tagline && (
+                <p className="font-serif italic text-lg text-cream/50 leading-snug max-w-[480px] mb-7">
+                  {listing.tagline}
+                </p>
+              )}
 
               {hasFullProfile && (
                 <Link
