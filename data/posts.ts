@@ -59,6 +59,9 @@ export type FieldNotesPost = {
   publishedDisplay: string;
   publishedISO: string;
   readingMinutes: number;
+  /** Leaves the post off the home page. It stays on /field-notes, at its own
+   *  URL and in the sitemap. */
+  hideFromHome?: boolean;
   tags: string[];
   plantsMentioned: PlantMention[];
   methodology?: string;
@@ -72,6 +75,7 @@ import { thePlantsNoOneWasWritingAbout } from "./posts/the-plants-no-one-was-wri
 import { introducingPlantPriceIndex } from "./posts/introducing-plant-price-index";
 import { plantPricingMethodology } from "./posts/plant-pricing-methodology";
 import { introducingGlasshouse } from "./posts/introducing-glasshouse";
+import { anypotSelfWateringInsert } from "./posts/anypot-self-watering-insert";
 
 // Sorted newest-first by publishedISO so the index and any other consumer
 // gets chronological ordering automatically when new posts are added.
@@ -80,6 +84,7 @@ export const fieldNotesPosts: FieldNotesPost[] = [
   introducingPlantPriceIndex,
   plantPricingMethodology,
   introducingGlasshouse,
+  anypotSelfWateringInsert,
 ].sort((a, b) => b.publishedISO.localeCompare(a.publishedISO));
 
 // Source-file map for sitemap lastModified — same pattern as plants/listings.
@@ -92,6 +97,8 @@ export const postSourceFiles: Record<string, string> = {
     "data/posts/plant-pricing-methodology.ts",
   "introducing-glasshouse":
     "data/posts/introducing-glasshouse.ts",
+  "anypot-self-watering-insert":
+    "data/posts/anypot-self-watering-insert.ts",
 };
 
 export function getPostBySlug(slug: string): FieldNotesPost | undefined {

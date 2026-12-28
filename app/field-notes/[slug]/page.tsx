@@ -63,6 +63,36 @@ export function generateMetadata({
   };
 }
 
+// Links to Anypot send this page's full address, so its analytics can show which
+// article a visit came from. Other sites only get our domain, as set in next.config.js.
+// It's a plain <a> because next/link navigates with JavaScript, which ignores referrerPolicy.
+function NoteLink({
+  href,
+  className,
+  children,
+}: {
+  href: string;
+  className: string;
+  children: React.ReactNode;
+}) {
+  if (href.startsWith("https://www.anypot.studio/")) {
+    return (
+      <a
+        href={href}
+        className={className}
+        referrerPolicy="no-referrer-when-downgrade"
+      >
+        {children}
+      </a>
+    );
+  }
+  return (
+    <Link href={href} className={className}>
+      {children}
+    </Link>
+  );
+}
+
 function renderBlock(block: PostBodyBlock, idx: number) {
   switch (block.type) {
     case "paragraph":
@@ -145,17 +175,17 @@ function renderBlock(block: PostBodyBlock, idx: number) {
           {(block.cta || block.secondaryCta) && (
             <div className="fn-note-ctas">
               {block.cta && (
-                <Link href={block.cta.href} className="fn-note-cta">
+                <NoteLink href={block.cta.href} className="fn-note-cta">
                   {block.cta.label}
-                </Link>
+                </NoteLink>
               )}
               {block.secondaryCta && (
-                <Link
+                <NoteLink
                   href={block.secondaryCta.href}
                   className="fn-note-cta fn-note-cta-secondary"
                 >
                   {block.secondaryCta.label}
-                </Link>
+                </NoteLink>
               )}
             </div>
           )}
@@ -165,6 +195,19 @@ function renderBlock(block: PostBodyBlock, idx: number) {
     default:
       return null;
   }
+}
+
+// Stops titles from wrapping in the middle of words like "Self-Watering".
+function keepHyphenatedWords(title: string) {
+  return title.split(/(\S+-\S+)/).map((part, i) =>
+    i % 2 === 1 ? (
+      <span key={i} className="whitespace-nowrap">
+        {part}
+      </span>
+    ) : (
+      part
+    )
+  );
 }
 
 function PostHeader({ post }: { post: FieldNotesPost }) {
@@ -182,7 +225,7 @@ function PostHeader({ post }: { post: FieldNotesPost }) {
           {post.category}
           {post.issueLabel ? ` · ${post.issueLabel}` : ""}
         </div>
-        <h1 className="fn-title">{post.title}</h1>
+        <h1 className="fn-title">{keepHyphenatedWords(post.title)}</h1>
         <p className="fn-subtitle">{post.subtitle}</p>
         <div className="fn-meta-row">
           <div className="fn-byline">
@@ -252,17 +295,19 @@ function PostFooter({ post }: { post: FieldNotesPost }) {
           ))}
         </div>
       </div>
-      <div className="fn-foot-row">
-        <div className="k">Plants mentioned</div>
-        <div className="fn-plants">
-          {post.plantsMentioned.map((p) => (
-            <Link key={p.slug} href={p.href} className="fn-plant-chip">
-              <span className="fn-pc-name">{p.name}</span>
-              <span className="fn-pc-price">{formatUsd(p.typical)}</span>
-            </Link>
-          ))}
+      {post.plantsMentioned.length > 0 && (
+        <div className="fn-foot-row">
+          <div className="k">Plants mentioned</div>
+          <div className="fn-plants">
+            {post.plantsMentioned.map((p) => (
+              <Link key={p.slug} href={p.href} className="fn-plant-chip">
+                <span className="fn-pc-name">{p.name}</span>
+                <span className="fn-pc-price">{formatUsd(p.typical)}</span>
+              </Link>
+            ))}
+          </div>
         </div>
-      </div>
+      )}
       {post.methodology && (
         <div className="fn-foot-row">
           <div className="k">Methodology</div>

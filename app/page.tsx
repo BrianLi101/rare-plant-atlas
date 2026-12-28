@@ -464,7 +464,7 @@ export default function Home() {
               Editorial notes on rare-plant pricing, propagation, and the questions collectors actually face.
             </p>
             <div className="grid gap-4" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))" }}>
-              {fieldNotesPosts.map((post) => (
+              {fieldNotesPosts.filter((post) => !post.hideFromHome).map((post) => (
                 <FieldNotesCard key={post.slug} post={post} />
               ))}
             </div>

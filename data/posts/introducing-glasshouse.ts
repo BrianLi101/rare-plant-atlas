@@ -22,6 +22,7 @@ export const introducingGlasshouse: FieldNotesPost = {
   publishedDisplay: "May 23, 2026",
   publishedISO: "2026-05-23",
   readingMinutes: 2,
+  hideFromHome: true,
   tags: [
     "Announcement",
     "Glasshouse",
