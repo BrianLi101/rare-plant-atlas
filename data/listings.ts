@@ -1,3 +1,6 @@
+import { deliciosaMint } from "./listings/monstera-deliciosa-variegated-mint";
+import { floridaBeautyVariegated } from "./listings/philodendron-florida-beauty-variegated";
+import { melanochrysumVariegated } from "./listings/philodendron-melanochrysum-variegated";
 import { orangeBonfire } from "./listings/philodendron-melanochrysum-orange-bonfire";
 import { regalShieldsAlbo } from "./listings/alocasia-regal-shields-variegated-albo";
 import { greyFairy } from "./listings/hoya-grey-fairy";
@@ -86,6 +89,9 @@ const rawListings: PlantListing[] = [
   latte,
   orangeBonfire,
   greyFairy,
+  melanochrysumVariegated,
+  floridaBeautyVariegated,
+  deliciosaMint,
   regalShieldsAlbo,
 ];
 
@@ -98,6 +104,9 @@ export const standaloneListings = listings.filter(
 
 export const listingSourceFiles: Record<string, string> = {
   "alocasia-regal-shields-variegated-albo": "data/listings/alocasia-regal-shields-variegated-albo.ts",
+  "philodendron-melanochrysum-variegated": "data/listings/philodendron-melanochrysum-variegated.ts",
+  "philodendron-florida-beauty-variegated": "data/listings/philodendron-florida-beauty-variegated.ts",
+  "monstera-deliciosa-variegated-mint": "data/listings/monstera-deliciosa-variegated-mint.ts",
   "hoya-grey-fairy": "data/listings/hoya-grey-fairy.ts",
   "philodendron-melanochrysum-orange-bonfire": "data/listings/philodendron-melanochrysum-orange-bonfire.ts",
   "alocasia-cuprea-variegated-latte": "data/listings/alocasia-cuprea-variegated-latte.ts",

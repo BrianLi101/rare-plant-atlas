@@ -60,3 +60,37 @@ test("Regal Shield and Regal Shields require explicit Albo and exclude mixed for
   assert.equal(match("Alocasia 'Regal Shields' aurea/albo variegated"), null);
   assert.equal(match("Alocasia Regal Shield Albo × Odora"), null);
 });
+
+test("variegated Melanochrysum excludes orange selections and hybrids", () => {
+  const slug = "philodendron-melanochrysum-variegated";
+  assert.equal(match("Philodendron Variegated Melanochrysum Tissue Culture"), slug);
+  assert.equal(match("Philodendron Melanochrysum Variegated 3”"), slug);
+  assert.equal(match("Philodendron Melanochrysum Orange Variegated"), null);
+  assert.equal(match("Philodendron Melanochrysum Variegated Orange Bonfire"), "philodendron-melanochrysum-orange-bonfire");
+  assert.equal(match("Philodendron Melanochrysum x Verrucosum Variegated"), null);
+});
+
+test("Florida Beauty accepts the cultivar alone but excludes crosses and Albo", () => {
+  const slug = "philodendron-florida-beauty-variegated";
+  assert.equal(match("Philodendron 'Florida Beauty' Variegated"), slug);
+  assert.equal(match("Philodendron Florida Beauty Tissue Culture"), slug);
+  assert.equal(match("Dracaena surculosa 'Florida Beauty'"), null);
+  assert.equal(match("Philodendron Florida Beauty Albo Variegated"), null);
+  assert.equal(match("Philodendron Florida Beauty × Mayoi Variegated"), null);
+  assert.equal(match("Philodendron Brown Beauty (Black Billietiae x Florida Beauty)"), null);
+});
+
+test("Mint accepts deliciosa and large form but excludes distinct selections", () => {
+  const slug = "monstera-deliciosa-variegated-mint";
+  assert.equal(match("Monstera Deliciosa Mint Tissue Culture"), slug);
+  assert.equal(match("Monstera Mint Large Form 6”"), slug);
+  assert.equal(match("Monstera &#8216;Mint&#8217; large form"), slug);
+  for (const title of [
+    "Monstera Deliciosa Mint Variegated NOID (Intermediate Form)",
+    "Monstera Deliciosa Ocean Mint Variegated",
+    "Monstera Mint Large Form (White Monster)",
+    "Monstera Adansonii Mint Variegated",
+    "Monstera Deliciosa Mint Small Form",
+    "Monstera Deliciosa Mint x Albo",
+  ]) assert.notEqual(match(title), slug);
+});

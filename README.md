@@ -60,8 +60,5 @@ The `panels` content should focus on how the plant looks and feels in person. Pr
 
 ## Future price guide candidates
 
-- [ ] Philodendron melanochrysum Variegated — separate general listings from named orange forms.
-- [ ] Philodendron ‘Florida Beauty’ — distinguish the cultivar from its many crosses.
-- [ ] Monstera deliciosa Variegated Mint — document trade names and small versus large forms.
 - [ ] Anthurium luxurians Variegated ‘Albo Marble’ — look for comparable offers.
 - [ ] Alocasia ‘Dragon Scale’ Variegated Mint — compare mint, albo and aurea forms.
